@@ -13,6 +13,7 @@
  const categoryNames = {alkali:"فلز قلیایی",alkaline:"فلز قلیایی خاکی",transition:"فلز واسطه",post:"فلز پس‌واسطه",metalloid:"شبه‌فلز",nonmetal:"نافلز",noble:"گاز نجیب",lanthanoid:"لانتانید",actinoid:"اکتینید"};
  const classNames = {alkali:"cat-alkali",alkaline:"cat-alkaline",transition:"cat-transition",post:"cat-post",metalloid:"cat-metalloid",nonmetal:"cat-nonmetal",noble:"cat-noble",lanthanoid:"cat-lanthanoid",actinoid:"cat-actinoid"};
  const faNum = n => String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+ const normalizeText = value => String(value).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/ي/g,"ی").replace(/ك/g,"ک").toLowerCase();
  function render(){
   grid.innerHTML = "";
   elements.forEach(el=>{
@@ -21,7 +22,7 @@
    node.style.gridColumn=el.group; node.style.gridRow=el.period;
    node.dataset.number=el.number;
    node.innerHTML = '<span class="number">'+faNum(el.number)+'</span><span class="symbol">'+el.symbol+'</span><span class="name">'+el.name+'</span>';
-   const matchesText = !query || [el.name,el.en,el.symbol,String(el.number)].some(v=>v.toLowerCase().includes(query));
+   const matchesText = !query || [el.name,el.en,el.symbol,String(el.number)].some(v=>normalizeText(v).includes(query));
    const matchesFilter = activeFilter==="all" || el.category===activeFilter;
    if(!matchesText || !matchesFilter) node.classList.add("dimmed");
    if(selected===el.number) node.classList.add("selected");
@@ -41,7 +42,7 @@
  }
  randomButton.addEventListener("click",()=>{const el=elements[Math.floor(Math.random()*elements.length)];selectElement(el);});
  clearButton.addEventListener("click",()=>{selected=null;detail.classList.add("hidden");empty.classList.remove("hidden");render();});
- search.addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
+ search.addEventListener("input",e=>{query=normalizeText(e.target.value.trim());render()});
  filters.addEventListener("click",e=>{const btn=e.target.closest("[data-filter]");if(!btn)return;activeFilter=btn.dataset.filter;filters.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));render()});
  document.addEventListener("keydown",e=>{if(e.key==="/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();search.focus()}if(e.key==="Escape"){search.value="";query="";search.blur();render()}});
  render();

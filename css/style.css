@@ -106,3 +106,86 @@ html,body{
     overflow-wrap:anywhere;
   }
 }
+
+
+/* Layout containment: prevent intrinsic grid/flex widths from widening the document */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+body {
+  position: relative;
+}
+.topbar,
+main,
+footer {
+  width: 100%;
+  min-width: 0;
+}
+.hero {
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+}
+.hero-copy,
+.hero-visual,
+.workspace,
+.section-heading,
+.toolbar,
+.searchbox,
+.filters,
+.legend,
+.table-scroll,
+.detail-section,
+.detail-card,
+.detail-info,
+.about,
+.about > div:last-child,
+footer > span {
+  min-width: 0;
+}
+.hero-copy h1,
+.hero-copy p,
+.section-heading p,
+.about p {
+  overflow-wrap: anywhere;
+}
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+}
+.periodic-grid {
+  width: max(100%, 1010px);
+}
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  }
+}
+@media (max-width: 600px) {
+  .hero {
+    display: block;
+  }
+  .hero-visual {
+    width: 100%;
+  }
+  .section-heading {
+    width: 100%;
+  }
+  .toolbar,
+  .filters,
+  .legend,
+  .table-actions,
+  .detail-section,
+  .about {
+    width: 100%;
+    max-width: 100%;
+  }
+  .periodic-grid {
+    width: 1010px;
+    min-width: 1010px;
+  }
+}

@@ -60,3 +60,49 @@ footer a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
   .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
   .element-count strong{font-size:21px}
 }
+
+
+/* Mobile viewport containment: only the periodic-table viewport may scroll horizontally */
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+}
+@media(max-width:600px){
+  main,.topbar,footer,.hero,.workspace,.detail-section,.about{
+    min-width:0;
+    max-width:100%;
+  }
+  .workspace,.section-heading,.toolbar,.legend,.table-actions,.detail-section,.about{
+    width:100%;
+  }
+  .table-scroll{
+    display:block;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow-x:auto;
+    overflow-y:hidden;
+    touch-action:pan-x pan-y;
+    overscroll-behavior-x:contain;
+    contain:inline-size;
+  }
+  .periodic-grid{
+    width:1010px;
+    min-width:1010px;
+  }
+  .section-heading>div:first-child,
+  .about>div:last-child{
+    min-width:0;
+  }
+  .section-heading p,.about p{
+    overflow-wrap:anywhere;
+  }
+  .hero-copy,.hero-stats,.hero-visual{
+    max-width:100%;
+  }
+  .detail-card,.detail-info{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+}

@@ -6,6 +6,9 @@
  const filters = document.getElementById("filters");
  const empty = document.getElementById("detailEmpty");
  const detail = document.getElementById("detailCard");
+ const randomButton=document.getElementById("randomElement");
+ const clearButton=document.getElementById("clearSelection");
+ const status=document.getElementById("tableStatus");
  let activeFilter = "all", selected = null, query = "";
  const categoryNames = {alkali:"فلز قلیایی",alkaline:"فلز قلیایی خاکی",transition:"فلز واسطه",post:"فلز پس‌واسطه",metalloid:"شبه‌فلز",nonmetal:"نافلز",noble:"گاز نجیب",lanthanoid:"لانتانید",actinoid:"اکتینید"};
  const classNames = {alkali:"cat-alkali",alkaline:"cat-alkaline",transition:"cat-transition",post:"cat-post",metalloid:"cat-metalloid",nonmetal:"cat-nonmetal",noble:"cat-noble",lanthanoid:"cat-lanthanoid",actinoid:"cat-actinoid"};
@@ -26,14 +29,18 @@
    node.addEventListener("click",()=>selectElement(el));
    grid.appendChild(node);
   });
-  count.textContent=faNum(elements.filter(el=>(!query||[el.name,el.en,el.symbol,String(el.number)].some(v=>v.toLowerCase().includes(query)))&&(activeFilter==="all"||el.category===activeFilter)).length);
+  const visible=elements.filter(el=>(!query||[el.name,el.en,el.symbol,String(el.number)].some(v=>v.toLowerCase().includes(query)))&&(activeFilter==="all"||el.category===activeFilter)).length;
+  count.textContent=faNum(visible);
+  status.textContent=faNum(visible)+" عنصر از "+faNum(elements.length)+" عنصر نمایش داده می‌شود";
  }
  function selectElement(el){
   selected=el.number; render(); empty.classList.add("hidden"); detail.classList.remove("hidden");
   detail.className="detail-card "+(classNames[el.category]||"cat-unknown");
-  detail.innerHTML = '<div class="detail-identity"><div class="big-symbol">'+el.symbol+'</div><div class="big-number">عدد اتمی '+faNum(el.number)+'</div><div class="big-name">'+el.name+'</div></div><div class="detail-info"><h3>'+el.name+'</h3><div class="latin">'+el.en+'</div><p>عنصر <b>'+categoryNames[el.category]+'</b> در گروه '+faNum(el.group)+' و دورهٔ '+faNum(el.period)+' جدول تناوبی قرار دارد. جرم اتمی درج‌شده برای این عنصر: '+el.mass+' واحد جرم اتمی. در دمای اتاق، وضعیت فیزیکی آن '+el.state+' است.</p><div class="detail-facts"><div class="fact"><span>نماد شیمیایی</span><b>'+el.symbol+'</b></div><div class="fact"><span>عدد اتمی</span><b>'+faNum(el.number)+'</b></div><div class="fact"><span>جرم اتمی</span><b>'+el.mass+' u</b></div><div class="fact"><span>دسته‌بندی</span><b>'+categoryNames[el.category]+'</b></div><div class="fact"><span>گروه</span><b>'+faNum(el.group)+'</b></div><div class="fact"><span>دوره</span><b>'+faNum(el.period)+'</b></div><div class="fact"><span>وضعیت در دمای اتاق</span><b>'+el.state+'</b></div><div class="fact"><span>نام لاتین</span><b>'+el.en+'</b></div></div></div>';
+  detail.innerHTML = '<div class="detail-identity"><div class="big-symbol">'+el.symbol+'</div><div class="big-number">عدد اتمی '+faNum(el.number)+'</div><div class="big-name">'+el.name+'</div></div><div class="detail-info"><h3>'+el.name+'</h3><div class="latin">'+el.en+'</div><p>عنصر <b>'+categoryNames[el.category]+'</b> در گروه '+faNum(el.group)+' و دورهٔ '+faNum(el.period)+' جدول تناوبی قرار دارد. جرم اتمی درج‌شده برای این عنصر: '+el.mass+' واحد جرم اتمی. در دمای اتاق، وضعیت فیزیکی آن '+el.state+' است.</p><div class="detail-facts"><div class="fact"><span>نماد شیمیایی</span><b>'+el.symbol+'</b></div><div class="fact"><span>عدد اتمی</span><b>'+faNum(el.number)+'</b></div><div class="fact"><span>تعداد پروتون</span><b>'+faNum(el.number)+'</b></div><div class="fact"><span>الکترون در اتم خنثی</span><b>'+faNum(el.number)+'</b></div><div class="fact"><span>جرم اتمی</span><b>'+el.mass+' u</b></div><div class="fact"><span>دسته‌بندی</span><b>'+categoryNames[el.category]+'</b></div><div class="fact"><span>گروه</span><b>'+faNum(el.group)+'</b></div><div class="fact"><span>دوره</span><b>'+faNum(el.period)+'</b></div><div class="fact"><span>وضعیت در دمای اتاق</span><b>'+el.state+'</b></div><div class="fact"><span>نام لاتین</span><b>'+el.en+'</b></div></div></div>';
   if(window.innerWidth<700) detail.scrollIntoView({behavior:"smooth",block:"center"});
  }
+ randomButton.addEventListener("click",()=>{const el=elements[Math.floor(Math.random()*elements.length)];selectElement(el);});
+ clearButton.addEventListener("click",()=>{selected=null;detail.classList.add("hidden");empty.classList.remove("hidden");render();});
  search.addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
  filters.addEventListener("click",e=>{const btn=e.target.closest("[data-filter]");if(!btn)return;activeFilter=btn.dataset.filter;filters.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));render()});
  document.addEventListener("keydown",e=>{if(e.key==="/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();search.focus()}if(e.key==="Escape"){search.value="";query="";search.blur();render()}});

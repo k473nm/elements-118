@@ -1,9 +1,9 @@
 (() => {
- let frame=0,canvas=null,ctx=null,rotationY=.55,rotationX=.28,zoom=1,dragging=false,lastX=0,lastY=0,activeZ=1;
+ let canvas=null,ctx=null,pixelRatio=1,rotationY=.55,rotationX=.28,zoom=1,dragging=false,lastX=0,lastY=0,activeZ=1;
  const colors={dark:{line:"#37d9ef",electron:"#48eaff",nucleus:"#173f59",text:"#8da5b9"},light:{line:"#168ca4",electron:"#008da8",nucleus:"#bfe8ef",text:"#60788c"}};
  function draw(){
   if(!canvas||!ctx||!canvas.isConnected)return;
-  const w=canvas.width,h=canvas.height,cx=w/2,cy=h/2,theme=document.documentElement.dataset.theme==="light"?"light":"dark",palette=colors[theme];
+  const w=canvas.width/pixelRatio,h=canvas.height/pixelRatio,cx=w/2,cy=h/2,theme=document.documentElement.dataset.theme==="light"?"light":"dark",palette=colors[theme];
   ctx.clearRect(0,0,w,h);
   const d=window.ELEMENT_DETAILS?.[activeZ]||{},shells=d.shells||[activeZ],scale=Math.min(w,h)*.0031*zoom;
   const rot=(x,y,z)=>{const cy=Math.cos(rotationY),sy=Math.sin(rotationY),cxr=Math.cos(rotationX),sx=Math.sin(rotationX);const x1=x*cy-z*sy,z1=x*sy+z*cy;return{x:x1,y:y*cxr-z1*sx,z:y*sx+z1*cxr};};
@@ -27,7 +27,7 @@
   activeZ=z;
   canvas=document.getElementById("atomCanvas");if(!canvas)return;
   ctx=canvas.getContext("2d");if(!ctx)return;
-  const rect=canvas.getBoundingClientRect(),ratio=Math.min(window.devicePixelRatio||1,2);
+  const rect=canvas.getBoundingClientRect(),ratio=Math.min(window.devicePixelRatio||1,2);pixelRatio=ratio;
   canvas.width=Math.max(1,Math.round((rect.width||360)*ratio));canvas.height=Math.round((rect.width||360)*.58*ratio);
   ctx.setTransform(ratio,0,0,ratio,0,0);
   const width=canvas.width/ratio,height=canvas.height/ratio;

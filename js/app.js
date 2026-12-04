@@ -43,7 +43,7 @@
  randomButton.addEventListener("click",()=>{const el=elements[Math.floor(Math.random()*elements.length)];selectElement(el);});
  clearButton.addEventListener("click",()=>{selected=null;detail.classList.add("hidden");empty.classList.remove("hidden");render();});
  search.addEventListener("input",e=>{query=normalizeText(e.target.value.trim());render()});
- filters.addEventListener("click",e=>{const btn=e.target.closest("[data-filter]");if(!btn)return;activeFilter=btn.dataset.filter;filters.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));render()});
+ filters.addEventListener("click",e=>{const btn=e.target.closest("[data-filter]");if(!btn)return;activeFilter=btn.dataset.filter;filters.querySelectorAll("button").forEach(b=>{b.classList.toggle("active",b===btn);b.setAttribute("aria-pressed",String(b===btn))});render()});
  document.addEventListener("keydown",e=>{if(e.key==="/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();search.focus()}if(e.key==="Escape"){search.value="";query="";search.blur();render()}});
  render();
 })();

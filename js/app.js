@@ -30,9 +30,9 @@
    node.addEventListener("click",()=>selectElement(el));
    grid.appendChild(node);
   });
-  const visible=elements.filter(el=>(!query||[el.name,el.en,el.symbol,String(el.number)].some(v=>v.toLowerCase().includes(query)))&&(activeFilter==="all"||el.category===activeFilter)).length;
+  const visible=elements.filter(el=>(!query||[el.name,el.en,el.symbol,String(el.number)].some(v=>normalizeText(v).includes(query)))&&(activeFilter==="all"||el.category===activeFilter)).length;
   count.textContent=faNum(visible);
-  status.textContent=faNum(visible)+" عنصر از "+faNum(elements.length)+" عنصر نمایش داده می‌شود";
+  status.textContent=visible===0?"هیچ عنصری با این جست‌وجو پیدا نشد":faNum(visible)+" عنصر از "+faNum(elements.length)+" عنصر نمایش داده می‌شود";
  }
  function selectElement(el){
   selected=el.number; render(); empty.classList.add("hidden"); detail.classList.remove("hidden");

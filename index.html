@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("mendeleev-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="stylesheet" href="css/style.css?v=20261204-7">
+  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="css/style.css?v=20261204-8">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -25,7 +25,7 @@
       <span class="brand-mark">M<span>₁₁₈</span></span>
       <span><b>MENDELEEV</b><small>دانشنامهٔ تعاملی عناصر</small></span>
     </a>
-    <nav><a class="active" href="#table">جدول تناوبی</a><a href="#about">دربارهٔ پروژه</a></nav>
+    <nav><a class="active" href="#table">جدول تناوبی</a><a href="tools.html">ابزارهای علمی</a><a href="#about">دربارهٔ پروژه</a></nav>
     <div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر به حالت روشن" title="تغییر پوسته"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">حالت روشن</span></button><div class="top-meta"><span class="live-dot"></span> نسخهٔ ۰.۳</div></div>
   </header>
 
@@ -91,6 +91,6 @@
     </section>
   </main>
   <footer><span>MENDELEEV <b>·</b> ELEMENTS 118</span><span>داده‌های جرم اتمی: <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener">IUPAC</a> · <a href="https://www.nist.gov/pml/periodic-table-elements" target="_blank" rel="noopener">NIST</a></span></footer>
-  <script src="js/elements.js"></script><script src="js/app.js"></script>
+  <script src="js/elements.js"></script><script src="js/element-data.js"></script><script src="js/atom3d.js"></script><script src="js/app.js"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

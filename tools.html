@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321"><meta name="color-scheme" content="dark light">
+<title>ابزارهای علمی | Mendeleev</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("mendeleev-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="css/style.css?v=20261204-8"><link rel="stylesheet" href="css/tools.css?v=1">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar">
+<a class="brand" href="index.html"><span class="brand-mark">M<span>₁₁₈</span></span><span><b>MENDELEEV</b><small>دانشنامهٔ تعاملی عناصر</small></span></a>
+<nav><a href="index.html">جدول تناوبی</a><a class="active" href="tools.html">ابزارهای علمی</a></nav>
+<div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر پوسته"><span class="theme-icon">☀</span><span class="theme-label">حالت روشن</span></button><div class="top-meta"><span class="live-dot"></span> ابزارهای علمی</div></div>
+</header>
+<main class="tools-main">
+<section class="tools-hero"><div class="eyebrow"><span></span> MENDELEEV LAB</div><h1>ابزارهای <em>علمی</em> شیمی</h1><p>محاسبه، مقایسه و کشف الگوهای تناوبی؛ همه در یک محیط تعاملی.</p></section>
+<section class="tool-panel" id="compare">
+<div class="tool-title"><div><span>01 / COMPARE</span><h2>مقایسهٔ عناصر</h2><p>دو عنصر را انتخاب کن و ویژگی‌های علمی آن‌ها را کنار هم ببین.</p></div></div>
+<div class="compare-controls"><label>عنصر اول<select id="compareA"></select></label><label>عنصر دوم<select id="compareB"></select></label></div>
+<div id="compareResult" class="compare-result" aria-live="polite"></div>
+</section>
+<section class="tool-panel" id="molar">
+<div class="tool-title"><div><span>02 / MOLAR MASS</span><h2>محاسبه‌گر جرم مولی</h2><p>فرمول شیمیایی را وارد کن؛ پرانتزها و زیروندها پشتیبانی می‌شوند.</p></div></div>
+<div class="tool-input-row"><input id="formulaInput" type="text" dir="ltr" placeholder="مثلاً Ca(OH)2 یا Al2(SO4)3" autocomplete="off"><button id="calculateMass" class="tool-button">محاسبه</button></div>
+<div id="molarResult" class="tool-output" aria-live="polite">فرمولی وارد کن تا جرم مولی محاسبه شود.</div>
+</section>
+<section class="tool-panel" id="electron">
+<div class="tool-title"><div><span>03 / ELECTRON CONFIGURATION</span><h2>محاسبه‌گر آرایش الکترونی</h2><p>نام، نماد یا عدد اتمی عنصر را وارد کن.</p></div></div>
+<div class="tool-input-row"><input id="elementLookup" type="text" placeholder="مثلاً Fe، آهن یا ۲۶" autocomplete="off"><button id="lookupElement" class="tool-button">نمایش آرایش</button></div>
+<div id="electronResult" class="tool-output" aria-live="polite">آرایش الکترونی حالت پایه نمایش داده می‌شود.</div>
+</section>
+<section class="tool-panel" id="trends">
+<div class="tool-title"><div><span>04 / PERIODIC TRENDS</span><h2>نقشهٔ خواص تناوبی</h2><p>الگوی تغییر یک ویژگی را در سراسر جدول تناوبی بررسی کن.</p></div></div>
+<label class="trend-select">ویژگی مورد بررسی<select id="trendProperty"><option value="electronegativity">الکترونگاتیوی پاولینگ</option><option value="ionization">انرژی یونش نخست (kJ/mol)</option><option value="density">چگالی (g/cm³)</option><option value="melting">نقطهٔ ذوب (°C)</option><option value="boiling">نقطهٔ جوش (°C)</option></select></label>
+<div id="trendGrid" class="trend-grid" aria-label="نقشهٔ خواص عناصر"></div>
+<div class="trend-legend"><span>مقدار کمتر</span><i></i><span>مقدار بیشتر</span><small>خانهٔ بدون داده با خط تیره مشخص شده است.</small></div>
+</section>
+<section class="data-note"><b>دربارهٔ داده‌ها</b><p>داده‌های تکمیلی از مجموعهٔ Periodic-Table-JSON گردآوری شده‌اند و تحت مجوز CC BY-SA 3.0 با انتساب منبع بازنشر می‌شوند. مقادیر عناصر فوق‌سنگین ممکن است پیش‌بینی‌شده باشند. برای استفادهٔ پژوهشی، مقدار هر ویژگی را با منابع مرجع بررسی کن.</p><a href="https://github.com/Bowserinator/Periodic-Table-JSON" target="_blank" rel="noopener">مشاهدهٔ مجموعه‌داده و مجوز ↗</a></section>
+</main>
+<footer><span>MENDELEEV <b>·</b> ELEMENTS 118</span><span><a href="index.html">بازگشت به جدول تناوبی</a></span></footer>
+<script src="js/elements.js"></script><script src="js/element-data.js"></script><script src="js/theme.js"></script><script src="js/tools.js"></script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body></html>

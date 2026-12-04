@@ -2,7 +2,7 @@
  const elements=window.ELEMENTS||[],details=window.ELEMENT_DETAILS||{};
  const $=id=>document.getElementById(id);
  const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
- const norm=s=>String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim().toLowerCase();
+ const norm=s=>String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\\u200c\\u200f\\u202a-\\u202e]/g,"").trim().toLowerCase();
  const byNumber=new Map(elements.map(e=>[e.number,e]));
  const escape=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function mass(e){const n=parseFloat(String(e.mass).replace(/[\[\]]/g,""));return Number.isFinite(n)?n:null;}
@@ -45,12 +45,22 @@
   }catch(err){$("molarResult").textContent=err.message;}
  }
  $("calculateMass").addEventListener("click",calculate);$("formulaInput").addEventListener("keydown",e=>{if(e.key==="Enter")calculate();});
- function findElement(q){const v=norm(q);return elements.find(e=>norm(e.name)===v||norm(e.en)===v||norm(e.symbol)===v||String(e.number)===v);}
- function lookup(){
-  const e=findElement($("elementLookup").value);if(!e){$("electronResult").textContent="عنصری با این نام، نماد یا عدد اتمی پیدا نشد.";return;}
-  const d=details[e.number]||{};$("electronResult").innerHTML='<strong>'+escape(e.name)+' ('+e.symbol+') · عدد اتمی '+fa(e.number)+'</strong><code>'+escape(d.electronConfiguration||"آرایش در دادهٔ مرجع موجود نیست")+'</code><div>آرایش لایه‌ای: '+(d.shells||[]).map(fa).join("، ")+'</div><small>پیکربندی حالت پایه؛ برای برخی عناصر سنگین، مقدار ممکن است پیش‌بینی‌شده باشد.</small>';
+ function findElement(q){
+  const v=norm(q);
+  if(!v)return null;
+  if(/^\\d{1,3}$/.test(v)){const n=Number(v);if(n>=1&&n<=118)return byNumber.get(n)||null;}
+  return elements.find(e=>norm(e.name)===v||norm(e.en)===v||norm(e.symbol)===v)||null;
  }
- $("lookupElement").addEventListener("click",lookup);$("elementLookup").addEventListener("keydown",e=>{if(e.key==="Enter")lookup();});
+ function lookup(){
+  const input=$("elementLookup"),output=$("electronResult");
+  const e=findElement(input.value);
+  if(!e){output.textContent="عنصری با این نام، نماد یا عدد اتمی پیدا نشد. مثلاً Fe، آهن یا ۲۶ را امتحان کن.";return;}
+  const d=details[String(e.number)]||details[e.number]||{};
+  const config=d.electronConfigurationSemantic||d.electronConfiguration;
+  const shellText=Array.isArray(d.shells)&&d.shells.length?d.shells.map(fa).join("، "):"دادهٔ آرایش لایه‌ای موجود نیست";
+  output.innerHTML='<strong>'+escape(e.name)+' ('+e.symbol+') · عدد اتمی '+fa(e.number)+'</strong><code dir="ltr">'+escape(config||"آرایش الکترونی در داده‌ها موجود نیست")+'</code><div>آرایش لایه‌ای: '+shellText+'</div><small>پیکربندی حالت پایه؛ برای برخی عناصر سنگین، مقدار ممکن است پیش‌بینی‌شده باشد.</small>';
+ }
+ $("lookupElement").addEventListener("click",lookup);$("elementLookup").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();lookup();}});
  const trendDefs={
   electronegativity:{get:e=>details[e.number]?.electronegativity,label:"الکترونگاتیوی"},
   ionization:{get:e=>details[e.number]?.ionizationEnergies?.[0],label:"انرژی یونش"},

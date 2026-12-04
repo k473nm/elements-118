@@ -1,0 +1,5 @@
+(() => {
+ const toggle=document.getElementById("themeToggle"),meta=document.querySelector('meta[name="theme-color"]');
+ function setTheme(theme){const t=theme==="light"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("mendeleev-theme",t)}catch(e){}if(meta)meta.content=t==="light"?"#f2f7fb":"#071321";if(toggle){const dark=t==="dark";toggle.innerHTML='<span class="theme-icon" aria-hidden="true">'+(dark?"☀":"☾")+'</span><span class="theme-label">'+(dark?"حالت روشن":"حالت تیره")+'</span>';toggle.setAttribute("aria-label",dark?"تغییر به حالت روشن":"تغییر به حالت تیره");toggle.setAttribute("aria-pressed",String(!dark));}}
+ setTheme(document.documentElement.dataset.theme||"dark");toggle?.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+})();

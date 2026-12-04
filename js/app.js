@@ -1,4 +1,20 @@
 (() => {
+ const themeToggle=document.getElementById("themeToggle");
+ const themeMeta=document.querySelector('meta[name="theme-color"]');
+ function setTheme(theme){
+  const safeTheme=theme==="light"?"light":"dark";
+  document.documentElement.dataset.theme=safeTheme;
+  try{localStorage.setItem("mendeleev-theme",safeTheme)}catch(e){}
+  if(themeMeta)themeMeta.setAttribute("content",safeTheme==="light"?"#f2f7fb":"#071321");
+  if(themeToggle){
+   const isDark=safeTheme==="dark";
+   themeToggle.innerHTML='<span class="theme-icon" aria-hidden="true">'+(isDark?"☀":"☾")+'</span><span class="theme-label">'+(isDark?"حالت روشن":"حالت تیره")+'</span>';
+   themeToggle.setAttribute("aria-label",isDark?"تغییر به حالت روشن":"تغییر به حالت تیره");
+   themeToggle.setAttribute("aria-pressed",String(!isDark));
+  }
+ }
+ setTheme(document.documentElement.dataset.theme||"dark");
+ themeToggle?.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
  const elements=window.ELEMENTS||[],grid=document.getElementById("periodicGrid"),search=document.getElementById("searchInput"),count=document.getElementById("visibleCount"),filters=document.getElementById("filters"),empty=document.getElementById("detailEmpty"),detail=document.getElementById("detailCard"),randomButton=document.getElementById("randomElement"),clearButton=document.getElementById("clearSelection"),status=document.getElementById("tableStatus");
  let activeFilter="all",selected=null,query="";
  const categoryNames={alkali:"فلز قلیایی",alkaline:"فلز قلیایی خاکی",transition:"فلز واسطه",post:"فلز پس‌واسطه",metalloid:"شبه‌فلز",nonmetal:"نافلز",noble:"گاز نجیب",lanthanoid:"لانتانید",actinoid:"اکتینید"};

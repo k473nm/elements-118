@@ -1,5 +1,5 @@
-const CACHE_NAME="mendeleev-static-v4";
-const ASSETS=["./","./index.html","./tools.html","./css/style.css?v=20261204-10","./css/tools.css?v=2","./js/elements.js?v=20261204-9","./js/element-data.js?v=20261204-9","./js/app.js?v=20261204-10","./js/theme.js?v=20261204-10","./js/tools.js?v=20261204-9","./js/atom3d.js?v=20261204-9","./manifest.json","./favicon.svg"];
+const CACHE_NAME="mendeleev-static-v5";
+const ASSETS=["./","./index.html","./tools.html","./css/style.css?v=20261204-10","./css/tools.css?v=3","./js/elements.js?v=20261204-9","./js/element-data.js?v=20261204-9","./js/app.js?v=20261204-10","./js/theme.js?v=20261204-10","./js/tools.js?v=20261204-9","./js/atom3d.js?v=20261204-9","./manifest.json","./favicon.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;const url=new URL(event.request.url);if(url.origin!==self.location.origin)return;event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy));}return response;}).catch(()=>event.request.mode==="navigate"?caches.match("./index.html"):Response.error())));});

@@ -38,7 +38,7 @@
   const d=window.ELEMENT_DETAILS?.[el.number]||{};
   const row=(label,value,unit="")=>value===null||value===undefined||value===""?"":'<div class="science-property"><span>'+label+'</span><b>'+escapeHTML(value)+unit+'</b></div>';
   const temp=k=>Number.isFinite(k)?(k-273.15).toFixed(2)+" °C":null;
-  const radius=d.radii?.calculated?.[0]??d.radii?.covalent_single?.[0]??null;
+  const rawRadius=d.radii?.calculated??d.radii?.covalent_single??null;const radius=Array.isArray(rawRadius)?rawRadius[0]:rawRadius;
   const config=d.electronConfiguration||"اطلاعات ثبت نشده";
   const discovery=d.discoverer||"در منابع در دسترس مشخص نشده";
   const namedBy=d.namedBy||"ثبت نشده";
@@ -51,7 +51,7 @@
    row("شعاع اتمی محاسبه‌شده",radius,radius!==null?" pm":"")+
    '</div><div class="configuration-box"><span>آرایش الکترونی کامل (حالت پایه)</span><code dir="ltr">'+escapeHTML(config)+'</code></div>'+
    (d.appearance?'<p class="appearance-note"><b>ظاهر:</b> '+escapeHTML(d.appearance)+'</p>':"")+
-   (d.summary?'<details class="source-summary"><summary>خلاصهٔ مرجع (متن انگلیسی منبع)</summary><p lang="en" dir="ltr">'+escapeHTML(d.summary)+'</p></details>':"")+
+   (d.summary?'<details class="source-summary"><summary>خلاصهٔ مرجع (متن انگلیسی منبع)</summary><p lang="en" dir="ltr">'+escapeHTML(d.summary)+'</p></details>':"")+(d.source?'<a class="source-link" href="'+escapeHTML(d.source)+'" target="_blank" rel="noopener">منبع توضیحات این عنصر ↗</a>':"")+
    '<p class="data-provenance">برخی ویژگی‌های عناصر فوق‌سنگین برآورد نظری‌اند؛ خانه‌های خالی به معنی نبود دادهٔ قابل اتکاست.</p></section>';
  }
  function selectElement(el){

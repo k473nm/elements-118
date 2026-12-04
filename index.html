@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem("mendeleev-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="css/style.css?v=20261204-8">
+  <script>document.documentElement.dataset.theme="dark";try{if(localStorage.getItem("mendeleev-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="css/style.css?v=20261204-10">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -91,6 +91,6 @@
     </section>
   </main>
   <footer><span>MENDELEEV <b>·</b> ELEMENTS 118</span><span>داده‌ها: <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener">IUPAC</a> · <a href="https://www.nist.gov/pml/periodic-table-elements" target="_blank" rel="noopener">NIST</a> · <a href="https://github.com/Bowserinator/Periodic-Table-JSON" target="_blank" rel="noopener">Periodic-Table-JSON (CC BY-SA 3.0)</a></span></footer>
-  <script src="js/elements.js?v=20261204-9"></script><script src="js/element-data.js?v=20261204-9"></script><script src="js/atom3d.js?v=20261204-9"></script><script src="js/app.js?v=20261204-9"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+  <script src="js/elements.js?v=20261204-9"></script><script src="js/element-data.js?v=20261204-9"></script><script src="js/atom3d.js?v=20261204-9"></script><script src="js/theme.js?v=20261204-10"></script><script src="js/app.js?v=20261204-10"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

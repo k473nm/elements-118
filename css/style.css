@@ -320,3 +320,9 @@ html[data-theme="light"] .configuration-box span{color:#60788c}
 html[data-theme="light"] .configuration-box code{color:#007f99}
 html[data-theme="light"] .source-summary{border-color:#d5e3eb}
 @media(max-width:600px){.science-properties{grid-template-columns:1fr}.science-profile,.atom3d-section{padding:13px}}
+
+/* Fast, shared theme control */
+.theme-toggle{transition:none!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.theme-toggle .theme-icon{display:inline-flex;width:17px;height:17px;align-items:center;justify-content:center}
+.theme-toggle .theme-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{transition:none!important;animation:none!important}

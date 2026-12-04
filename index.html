@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071321">
+  <meta name="description" content="مندلیف؛ دانشنامه و جدول تناوبی تعاملی عناصر شیمیایی">
+  <title>Mendeleev | دانشنامهٔ عناصر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Mendeleev خانه">
+      <span class="brand-mark">M<span>₁₁₈</span></span>
+      <span><b>MENDELEEV</b><small>دانشنامهٔ تعاملی عناصر</small></span>
+    </a>
+    <nav><a class="active" href="#table">جدول تناوبی</a><a href="#about">دربارهٔ پروژه</a></nav>
+    <div class="top-meta"><span class="live-dot"></span> نسخهٔ آزمایشی ۰.۱</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> شیمی، با نگاهی تازه</div>
+        <h1>جهان از <em>۱۱۸</em> عنصر<br>ساخته شده است.</h1>
+        <p>از ساده‌ترین اتم تا پیچیده‌ترین ساختارها؛ عناصر سازندهٔ جهان را کشف کن، جست‌وجو کن و بهتر بشناس.</p>
+        <a class="hero-link" href="#table">کاوش در جدول <span>←</span></a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="nucleus"><span>118</span><small>ELEMENTS</small></div>
+        <i class="electron electron-a"></i><i class="electron electron-b"></i><i class="electron electron-c"></i>
+        <div class="float-card fc-one"><small>اتم شماره</small><b>۰۱</b><span>هیدروژن</span></div>
+        <div class="float-card fc-two"><small>جدول تناوبی</small><b>۷</b><span>دورهٔ شیمیایی</span></div>
+      </div>
+      <div class="hero-stats">
+        <div><b>۱۱۸</b><span>عنصر شناخته‌شده</span></div><div><b>۱۸</b><span>گروه</span></div><div><b>۷</b><span>دوره</span></div>
+      </div>
+    </section>
+
+    <section class="workspace" id="table">
+      <div class="section-heading">
+        <div><div class="eyebrow">ELEMENT EXPLORER</div><h2>جدول تناوبی عناصر</h2><p>برای مشاهدهٔ اطلاعات هر عنصر، روی خانهٔ آن کلیک کن.</p></div>
+        <div class="element-count"><strong id="visibleCount">۱۱۸</strong><span>عنصر در جدول</span></div>
+      </div>
+
+      <div class="toolbar">
+        <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="جست‌وجوی نام، نماد یا عدد اتمی..." autocomplete="off"><kbd>/</kbd></label>
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="all">همه</button>
+          <button class="filter" data-filter="alkali">فلزات قلیایی</button>
+          <button class="filter" data-filter="transition">واسطه</button>
+          <button class="filter" data-filter="metalloid">شبه‌فلز</button>
+          <button class="filter" data-filter="nonmetal">نافلز</button>
+          <button class="filter" data-filter="noble">گاز نجیب</button>
+          <button class="filter" data-filter="lanthanoid">لانتانید</button>
+          <button class="filter" data-filter="actinoid">اکتینید</button>
+        </div>
+      </div>
+
+      <div class="legend" id="legend">
+        <span><i class="cat-alkali"></i>فلز قلیایی</span><span><i class="cat-alkaline"></i>قلیایی خاکی</span><span><i class="cat-transition"></i>فلز واسطه</span><span><i class="cat-post"></i>فلز پس‌واسطه</span><span><i class="cat-metalloid"></i>شبه‌فلز</span><span><i class="cat-nonmetal"></i>نافلز</span><span><i class="cat-noble"></i>گاز نجیب</span><span><i class="cat-lanthanoid"></i>لانتانید</span><span><i class="cat-actinoid"></i>اکتینید</span>
+      </div>
+
+      <div class="table-scroll"><div class="periodic-grid" id="periodicGrid" aria-label="جدول تناوبی عناصر"></div></div>
+      <div class="series-labels"><span>سری لانتانیدها</span><span>سری اکتینیدها</span></div>
+      <p class="table-hint">در نمایشگرهای کوچک، جدول را به طرفین بکش. با انتخاب هر خانه، جزئیات عنصر نمایش داده می‌شود.</p>
+    </section>
+
+    <section class="detail-section" id="detailSection">
+      <div class="detail-empty" id="detailEmpty"><span class="empty-atom">⚛</span><div><b>یک عنصر را انتخاب کن</b><p>اطلاعات علمی و مشخصات عنصر انتخاب‌شده اینجا نمایش داده می‌شود.</p></div></div>
+      <article class="detail-card hidden" id="detailCard"></article>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-symbol">M.</div><div><div class="eyebrow">ABOUT MENDELEEV</div><h2>دانش، در ساختاری منظم</h2><p>مندلیف یک پروژهٔ آموزشی برای کاوش در دنیای عناصر شیمیایی است. این نسخه، هستهٔ اولیهٔ جدول تناوبی تعاملی را ارائه می‌کند و در نسخه‌های بعدی با داده‌های دقیق‌تر، نمودارها و ابزارهای یادگیری گسترش خواهد یافت.</p></div>
+    </section>
+  </main>
+  <footer><span>MENDELEEV <b>·</b> ELEMENTS 118</span><span>ساخته‌شده برای علاقه‌مندان به علم شیمی</span></footer>
+  <script src="js/elements.js"></script><script src="js/app.js"></script>
+</body>
+</html>

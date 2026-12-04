@@ -60,7 +60,7 @@
  };
  function renderTrend(){
   const def=trendDefs[$("trendProperty").value],values=elements.map(e=>def.get(e)).filter(v=>Number.isFinite(v)),min=Math.min(...values),max=Math.max(...values),range=max-min||1;
-  $("trendGrid").innerHTML=elements.map(e=>{const v=def.get(e),valid=Number.isFinite(v),pct=valid?(v-min)/range:0,alpha=.12+pct*.78,row=e.period>=6?(e.period===6?e.group===3?9:6:e.group===3?10:7):e.period,col=e.group;return '<button class="trend-cell '+(valid?"":"unknown")+'" style="grid-column:'+col+';grid-row:'+row+';'+(valid?'background:rgba(55,217,239,'+alpha.toFixed(2)+')':'')+'" title="'+escape(e.name)+': '+(valid?fmt(v):"بدون داده")+'" aria-label="'+escape(e.name)+' '+(valid?fmt(v):"بدون داده")+'"><small>'+fa(e.number)+'</small><b>'+e.symbol+'</b></button>';}).join("");
+  $("trendGrid").innerHTML=elements.map(e=>{const v=def.get(e),valid=Number.isFinite(v),pct=valid?(v-min)/range:0,alpha=.12+pct*.78,row=e.period,col=e.group;return '<button class="trend-cell '+(valid?"":"unknown")+'" style="grid-column:'+col+';grid-row:'+row+';'+(valid?'background:rgba(55,217,239,'+alpha.toFixed(2)+')':'')+'" title="'+escape(e.name)+': '+(valid?fmt(v):"بدون داده")+'" aria-label="'+escape(e.name)+' '+(valid?fmt(v):"بدون داده")+'"><small>'+fa(e.number)+'</small><b>'+e.symbol+'</b></button>';}).join("");
  }
  $("trendProperty").addEventListener("change",renderTrend);renderTrend();
 })();

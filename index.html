@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071321">
+  <meta name="theme-color" content="#071321"><meta name="color-scheme" content="dark light">
   <meta name="description" content="مندلیف؛ دانشنامهٔ تعاملی عناصر شیمیایی با جدول تناوبی، جست‌وجو و اطلاعات علمی ۱۱۸ عنصر.">
   <meta name="application-name" content="Mendeleev">
   <meta property="og:title" content="Mendeleev | دانشنامهٔ عناصر">
@@ -15,7 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261204-6">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("mendeleev-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="stylesheet" href="css/style.css?v=20261204-7">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -25,7 +26,7 @@
       <span><b>MENDELEEV</b><small>دانشنامهٔ تعاملی عناصر</small></span>
     </a>
     <nav><a class="active" href="#table">جدول تناوبی</a><a href="#about">دربارهٔ پروژه</a></nav>
-    <div class="top-meta"><span class="live-dot"></span> نسخهٔ ۰.۳</div>
+    <div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر به حالت روشن" title="تغییر پوسته"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">حالت روشن</span></button><div class="top-meta"><span class="live-dot"></span> نسخهٔ ۰.۳</div></div>
   </header>
 
   <main>

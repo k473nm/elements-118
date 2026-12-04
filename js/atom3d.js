@@ -10,12 +10,12 @@
   const project=p=>({x:cx+p.x*scale,y:cy+p.y*scale,z:p.z});
   const maxShell=Math.max(...shells),items=[];
   shells.forEach((amount,index)=>{
-   const radius=26+index*25;
+   const radius=26+index*25,tilt=index*.43,pointAt=t=>project(rot(Math.cos(t)*radius,Math.sin(t)*radius*.76*Math.cos(tilt),Math.sin(t)*radius*.76*Math.sin(tilt)));
    ctx.beginPath();
-   for(let i=0;i<=100;i++){const t=i/100*Math.PI*2,p=project(rot(Math.cos(t)*radius,Math.sin(t)*radius*.76,0));if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);}
+   for(let i=0;i<=100;i++){const t=i/100*Math.PI*2,p=pointAt(t);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);}
    ctx.strokeStyle=palette.line+"88";ctx.lineWidth=1.5;ctx.stroke();
    const shown=Math.min(amount,32);
-   for(let j=0;j<shown;j++){const t=(j/shown)*Math.PI*2+index*.21,p=project(rot(Math.cos(t)*radius,Math.sin(t)*radius*.76,0));items.push({x:p.x,y:p.y,z:p.z,r:Math.max(3,5-index*.18)});}
+   for(let j=0;j<shown;j++){const t=(j/shown)*Math.PI*2+index*.21,p=pointAt(t);items.push({x:p.x,y:p.y,z:p.z,r:Math.max(3,5-index*.18)});}
   });
   const grad=ctx.createRadialGradient(cx-9,cy-11,2,cx,cy,20);grad.addColorStop(0,theme==="light"?"#f6ffff":"#a8f7ff");grad.addColorStop(1,palette.nucleus);
   ctx.beginPath();ctx.arc(cx,cy,17,0,Math.PI*2);ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle=palette.line;ctx.stroke();

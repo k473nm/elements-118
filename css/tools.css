@@ -47,3 +47,15 @@ html[data-theme="light"] .compare-row b{color:#19394e}
 html[data-theme="light"] .tool-button{background:#e6f7fa;color:#007f99}
 html[data-theme="light"] .trend-cell{color:#17394d;border-color:#c8dce6}
 @media(max-width:700px){.tools-main{padding:30px 14px 50px}.tool-panel{padding:16px}.tools-hero{padding:18px 0 30px}.compare-controls{grid-template-columns:1fr}.trend-grid{grid-template-rows:repeat(10,50px);min-width:700px}.tool-input-row{flex-direction:column}.tool-button{min-height:43px}.trend-legend{flex-wrap:wrap}.trend-legend small{width:100%;margin:0}}
+
+/* Clear, consistent icons for every scientific tool */
+.tool-title{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.tool-title>div:first-child{min-width:0;flex:1}
+.tool-heading-icon{width:54px;height:54px;flex:0 0 54px;border:1px solid #37d9ef55;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#37d9ef20,#398bff0b);color:var(--cyan)}
+.tool-icon{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.tool-button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.tool-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#calculateMass::before{content:"";width:15px;height:15px;display:inline-block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M4 3h16v18H4zM7 6h10v3H7zm0 6h3v3H7zm7 0h3v3h-3zM7 17h3v2H7zm7 0h3v2h-3z'/%3E%3C/svg%3E") center/contain no-repeat}
+#lookupElement::before{content:"";width:15px;height:15px;display:inline-block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='black'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-theme="light"] .tool-heading-icon{background:linear-gradient(145deg,#e1f8fb,#f1f7fc);border-color:#a9dce5;color:#007f99}
+@media(max-width:600px){.tool-heading-icon{width:45px;height:45px;flex-basis:45px}.tool-icon{width:23px;height:23px}}

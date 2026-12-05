@@ -326,3 +326,13 @@ html[data-theme="light"] .source-summary{border-color:#d5e3eb}
 .theme-toggle .theme-icon{display:inline-flex;width:17px;height:17px;align-items:center;justify-content:center}
 .theme-toggle .theme-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{transition:none!important;animation:none!important}
+
+/* Refined interactive atom renderer */
+.atom3d-section{overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#12384a 0%,#0b1d2d 68%)}
+#atomCanvas{width:100%;max-height:360px;min-height:230px;border:1px solid #24495e;border-radius:12px;background:radial-gradient(ellipse at center,#102e40 0%,#081725 76%);touch-action:pan-y;cursor:grab;outline:none}
+#atomCanvas:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.atom3d-caption{padding-top:8px;border-top:1px solid #23445b}
+html[data-theme="light"] .atom3d-section{background:radial-gradient(ellipse at 50% 42%,#e0f6f8 0%,#f5f9fc 72%)}
+html[data-theme="light"] #atomCanvas{background:radial-gradient(ellipse at center,#e5f7fa 0%,#f4f9fc 78%);border-color:#c4dfe8}
+html[data-theme="light"] .atom3d-caption{border-top-color:#d5e3eb}
+@media(max-width:600px){#atomCanvas{min-height:210px}}

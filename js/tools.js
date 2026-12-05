@@ -23,19 +23,46 @@
  }
  $("compareA").addEventListener("change",renderCompare);$("compareB").addEventListener("change",renderCompare);renderCompare();
  function parseFormula(formula){
-  const s=formula.replace(/\s+/g,"");let i=0;
+  const digits={"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9","٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9","₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9"};
+  const s=String(formula).replace(/[۰-۹٠-٩₀-₉]/g,ch=>digits[ch]).replace(/\s+/g,"");
+  let i=0;
+  function readNumber(){
+   const begin=i;
+   while(i<s.length&&/[0-9]/.test(s[i]))i++;
+   if(begin===i)return 1;
+   const n=Number(s.slice(begin,i));
+   if(!Number.isSafeInteger(n)||n<1||n>1000000)throw Error("زیروند باید عدد صحیح مثبت باشد.");
+   return n;
+  }
   function group(stop){
-   const counts={};
+   const counts=Object.create(null);
    while(i<s.length&&s[i]!==stop){
-    if(s[i]==="("){i++;const inner=group(")");if(s[i]!==")")throw Error("پرانتز بسته نشده است.");i++;const n=readNumber();Object.keys(inner).forEach(k=>counts[k]=(counts[k]||0)+inner[k]*n);}
-    else if(/[A-Z]/.test(s[i])){let sym=s[i++];if(i<s.length&&/[a-z]/.test(s[i]))sym+=s[i++];if(!elements.some(e=>e.symbol===sym))throw Error("نماد عنصر «"+sym+"» در جدول پیدا نشد.");counts[sym]=(counts[sym]||0)+readNumber();}
-    else throw Error("فرمول در بخش «"+s.slice(i)+"» قابل تشخیص نیست.");
+    if(s[i]==="("||s[i]==="["){
+     const close=s[i]==="("?")":"]";
+     i++;
+     const inner=group(close);
+     if(s[i]!==close)throw Error("پرانتز یا کروشهٔ بسته نشده است.");
+     i++;
+     const multiplier=readNumber();
+     for(const sym in inner)counts[sym]=(counts[sym]||0)+inner[sym]*multiplier;
+    }else if(/[A-Z]/.test(s[i])){
+     let symbol=s[i++];
+     if(i<s.length&&/[a-z]/.test(s[i]))symbol+=s[i++];
+     if(!elements.some(el=>el.symbol===symbol))throw Error("نماد عنصر «"+symbol+"» در جدول پیدا نشد.");
+     counts[symbol]=(counts[symbol]||0)+readNumber();
+    }else if(s[i]===")"||s[i]==="]"){
+     throw Error("پرانتز یا کروشهٔ اضافی وجود دارد.");
+    }else{
+     throw Error("فرمول در بخش «"+s.slice(i)+"» قابل تشخیص نیست. نمادها را با حروف لاتین وارد کن.");
+    }
    }
+   if(!Object.keys(counts).length)throw Error("گروه شیمیایی نمی‌تواند خالی باشد.");
    return counts;
   }
-  function readNumber(){const start=i;while(i<s.length&&/[0-9]/.test(s[i]))i++;return start===i?1:Number(s.slice(start,i));}
   if(!s)throw Error("ابتدا فرمول شیمیایی را وارد کن.");
-  const result=group(null);if(i!==s.length)throw Error("ساختار فرمول کامل نیست.");return result;
+  const result=group(null);
+  if(i!==s.length)throw Error("ساختار فرمول کامل نیست.");
+  return result;
  }
  function calculate(){
   try{

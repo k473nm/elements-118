@@ -2,7 +2,7 @@
  const elements=window.ELEMENTS||[],details=window.ELEMENT_DETAILS||{};
  const $=id=>document.getElementById(id);
  const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
- const norm=s=>String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\\u200c\\u200f\\u202a-\\u202e]/g,"").trim().toLowerCase();
+ const norm=s=>String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\u200c\u200f\u202a-\u202e]/g,"").trim().toLowerCase();
  const byNumber=new Map(elements.map(e=>[e.number,e]));
  const escape=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function mass(e){const n=parseFloat(String(e.mass).replace(/[\[\]]/g,""));return Number.isFinite(n)?n:null;}
@@ -75,7 +75,7 @@
  function findElement(q){
   const v=norm(q);
   if(!v)return null;
-  if(/^\\d{1,3}$/.test(v)){const n=Number(v);if(n>=1&&n<=118)return byNumber.get(n)||null;}
+  if(/^\d{1,3}$/.test(v)){const n=Number(v);if(n>=1&&n<=118)return byNumber.get(n)||null;}
   return elements.find(e=>norm(e.name)===v||norm(e.en)===v||norm(e.symbol)===v)||null;
  }
  function lookup(){
@@ -96,8 +96,18 @@
   boiling:{get:e=>Number.isFinite(details[e.number]?.boilingPointK)?details[e.number].boilingPointK-273.15:null,label:"نقطهٔ جوش"}
  };
  function renderTrend(){
-  const def=trendDefs[$("trendProperty").value],values=elements.map(e=>def.get(e)).filter(v=>Number.isFinite(v)),min=Math.min(...values),max=Math.max(...values),range=max-min||1;
-  $("trendGrid").innerHTML=elements.map(e=>{const v=def.get(e),valid=Number.isFinite(v),pct=valid?(v-min)/range:0,alpha=.12+pct*.78,row=e.period,col=e.group;return '<button class="trend-cell '+(valid?"":"unknown")+'" style="grid-column:'+col+';grid-row:'+row+';'+(valid?'background:rgba(55,217,239,'+alpha.toFixed(2)+')':'')+'" title="'+escape(e.name)+': '+(valid?fmt(v):"بدون داده")+'" aria-label="'+escape(e.name)+' '+(valid?fmt(v):"بدون داده")+'"><small>'+fa(e.number)+'</small><b>'+e.symbol+'</b></button>';}).join("");
- }
- $("trendProperty").addEventListener("change",renderTrend);renderTrend();
+  const def=trendDefs[$("trendProperty").value];
+  const values=elements.map(e=>def.get(e)).filter(v=>Number.isFinite(v));
+  const min=values.length?Math.min(...values):0,max=values.length?Math.max(...values):0,range=max-min||1;
+  $("trendGrid").innerHTML=elements.map(e=>{
+   const v=def.get(e),valid=Number.isFinite(v),pct=valid?(v-min)/range:0,alpha=.12+pct*.78,row=e.period,col=e.group;
+   return '<button type="button" class="trend-cell '+(valid?"":"unknown")+'" style="grid-column:'+col+';grid-row:'+row+';'+(valid?'--trend-alpha:'+alpha.toFixed(2)+';':'')+'" title="'+escape(e.name)+': '+(valid?fmt(v):"بدون داده")+'" aria-label="'+escape(e.name)+' '+(valid?fmt(v):"بدون داده")+'"><small>'+fa(e.number)+'</small><b>'+escape(e.symbol)+'</b></button>';
+  }).join("");
+  $("trendGrid").querySelectorAll(".trend-cell").forEach((button,index)=>{
+   const element=elements[index],value=def.get(element);
+   button.addEventListener("click",()=>{
+    $("trendSelection").textContent=element.name+" ("+element.symbol+") · "+def.label+": "+(Number.isFinite(value)?fmt(value):"داده‌ای برای این ویژگی ثبت نشده است.");
+   });
+  });
+ } $("trendProperty").addEventListener("change",renderTrend);renderTrend();
 })();

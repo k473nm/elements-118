@@ -59,3 +59,13 @@ html[data-theme="light"] .trend-cell{color:#17394d;border-color:#c8dce6}
 #lookupElement::before{content:"";width:15px;height:15px;display:inline-block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='black'/%3E%3C/svg%3E") center/contain no-repeat}
 html[data-theme="light"] .tool-heading-icon{background:linear-gradient(145deg,#e1f8fb,#f1f7fc);border-color:#a9dce5;color:#007f99}
 @media(max-width:600px){.tool-heading-icon{width:45px;height:45px;flex-basis:45px}.tool-icon{width:23px;height:23px}}
+
+/* Trend-map layout and selected-value feedback */
+.trend-grid{width:100%;min-width:760px;grid-template-columns:repeat(18,minmax(34px,1fr));grid-template-rows:repeat(10,54px);overflow:visible}
+.trend-cell{position:relative;overflow:hidden;background:var(--panel2);border-color:var(--line)}
+.trend-cell:not(.unknown){background:rgba(55,217,239,var(--trend-alpha,.2))}
+.trend-cell:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.trend-selection{min-height:42px;margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:11px;line-height:1.9;background:var(--panel2)}
+.trend-grid{direction:ltr}
+html[data-theme="light"] .trend-cell:not(.unknown){background:rgba(0,141,168,var(--trend-alpha,.2))}
+html[data-theme="light"] .trend-selection{background:#f5f9fc;border-color:#d5e3eb;color:#40596b}

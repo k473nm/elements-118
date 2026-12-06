@@ -1,4 +1,4 @@
-const CACHE_NAME="mendeleev-static-v10";
+const CACHE_NAME="mendeleev-static-v11";
 const ASSETS=["./","./index.html","./tools.html","./css/style.css?v=20261205-1","./css/tools.css?v=4","./js/elements.js?v=20261204-9","./js/element-data.js?v=20261204-9","./js/app.js?v=20261204-12","./js/theme.js?v=20261204-10","./js/tools.js?v=20261205-3","./js/atom3d.js?v=20261205-1","./manifest.json","./favicon.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

@@ -61,7 +61,7 @@ html[data-theme="light"] .tool-heading-icon{background:linear-gradient(145deg,#e
 @media(max-width:600px){.tool-heading-icon{width:45px;height:45px;flex-basis:45px}.tool-icon{width:23px;height:23px}}
 
 /* Trend-map layout and selected-value feedback */
-.trend-grid-wrap{width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding:8px 0}.trend-grid{width:760px;min-width:760px;grid-template-columns:repeat(18,minmax(34px,1fr));grid-template-rows:repeat(10,54px);overflow:visible}
+.trend-grid-wrap{width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding:8px 0}.trend-grid{width:760px;min-width:760px;grid-template-columns:repeat(18,minmax(34px,1fr));grid-template-rows:repeat(10,54px);overflow:visible;margin-inline:auto}
 .trend-cell{position:relative;overflow:hidden;background:var(--panel2);border-color:var(--line)}
 .trend-cell:not(.unknown){background:rgba(55,217,239,var(--trend-alpha,.2))}
 .trend-cell:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}

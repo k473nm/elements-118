@@ -371,3 +371,15 @@ html[data-theme="light"] .atom3d-caption{border-top-color:#d5e3eb}
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+/* Side-entry motion for page sections */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .motion-reveal.motion-from-left { transform: translate3d(-42px,8px,0); }
+  .motion-ready .motion-reveal.motion-from-right { transform: translate3d(42px,8px,0); }
+  .motion-ready .motion-reveal.motion-from-left.is-visible,
+  .motion-ready .motion-reveal.motion-from-right.is-visible { transform: translate3d(0,0,0); }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .motion-ready .motion-reveal.motion-from-left { transform: translate3d(-22px,6px,0); }
+  .motion-ready .motion-reveal.motion-from-right { transform: translate3d(22px,6px,0); }
+}

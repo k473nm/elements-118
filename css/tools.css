@@ -69,3 +69,38 @@ html[data-theme="light"] .tool-heading-icon{background:linear-gradient(145deg,#e
 .trend-grid{direction:ltr}
 html[data-theme="light"] .trend-cell:not(.unknown){background:rgba(0,141,168,var(--trend-alpha,.2))}
 html[data-theme="light"] .trend-selection{background:#f5f9fc;border-color:#d5e3eb;color:#40596b}
+
+/* Mendeleev motion system: subtle entrance and scroll reveals */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .motion-reveal {
+    opacity: 0;
+    transform: translate3d(0,22px,0);
+    transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+    transition-delay: var(--motion-delay,0ms);
+    will-change: opacity,transform;
+  }
+  .motion-ready .motion-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0,0,0);
+    will-change: auto;
+  }
+  .topbar .brand { animation: mendeleev-brand-in .65s both; }
+  .topbar nav { animation: mendeleev-nav-in .7s .08s both; }
+  .top-actions { animation: mendeleev-actions-in .7s .16s both; }
+  @keyframes mendeleev-brand-in { from {opacity:0;transform:translateY(-9px)} to {opacity:1;transform:translateY(0)} }
+  @keyframes mendeleev-nav-in { from {opacity:0;transform:translateY(-7px)} to {opacity:1;transform:translateY(0)} }
+  @keyframes mendeleev-actions-in { from {opacity:0;transform:translateY(-7px)} to {opacity:1;transform:translateY(0)} }
+  .hero-visual .orbit-a { animation: orbit-drift 18s linear infinite; }
+  .hero-visual .orbit-b { animation: orbit-drift 22s linear infinite reverse; }
+  .hero-visual .electron { animation: electron-pulse 3.2s ease-in-out infinite alternate; }
+  .hero-visual .electron-b { animation-delay: .7s; }
+  .hero-visual .electron-c { animation-delay: 1.4s; }
+  @keyframes orbit-drift { to { rotate: 360deg; } }
+  @keyframes electron-pulse { from {opacity:.55;scale:.85} to {opacity:1;scale:1.35} }
+  .tool-panel { transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+  .tool-panel:hover { border-color: color-mix(in srgb,var(--cyan) 38%,var(--line)); box-shadow:0 16px 42px #00000018; }
+  .element { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}

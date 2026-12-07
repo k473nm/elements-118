@@ -16,7 +16,39 @@
   const descriptions={alkali:"فلزی نرم و بسیار واکنش‌پذیر از گروه فلزهای قلیایی است؛ معمولاً در طبیعت به‌صورت ترکیب یافت می‌شود.",alkaline:"فلزی از گروه قلیایی خاکی است و در ترکیب‌های معدنی مختلف حضور دارد.",transition:"فلزی واسطه است؛ بسیاری از اعضای این گروه در آلیاژها، کاتالیزورها و فناوری‌های صنعتی کاربرد دارند.",post:"فلزی پس‌واسطه است که ویژگی‌های آن میان فلزهای واسطه و برخی شبه‌فلزها قرار می‌گیرد.",metalloid:"شبه‌فلزی با ویژگی‌هایی میان فلزها و نافلزهاست؛ برخی از اعضای این گروه در فناوری نیمه‌رسانا اهمیت دارند.",nonmetal:"نافلزی است که در ترکیب‌های طبیعی و فرایندهای شیمیایی و زیستی نقش دارد.",noble:"گازی نجیب با واکنش‌پذیری بسیار کم است؛ به‌دلیل پایداری شیمیایی در کاربردهای تخصصی استفاده می‌شود.",lanthanoid:"از فلزهای خاکی کمیاب است؛ برخی از اعضای این سری در آهنرباهای قوی، نمایشگرها و فناوری‌های نوری کاربرد دارند.",actinoid:"عنصری از سری اکتینیدهاست؛ همهٔ اعضای این سری پرتوزا هستند و بسیاری از آن‌ها در پژوهش‌های هسته‌ای بررسی می‌شوند."};
   return descriptions[el.category]||"عنصری شیمیایی با جایگاه مشخص در جدول تناوبی است.";
  }
- function render(){grid.innerHTML="";elements.forEach(el=>{const node=document.createElement("button");node.type="button";node.className="element "+(classNames[el.category]||"cat-unknown");node.style.gridColumn=el.group;node.style.gridRow=el.period;node.dataset.number=el.number;node.innerHTML='<span class="number">'+faNum(el.number)+'</span><span class="symbol">'+el.symbol+'</span><span class="name">'+el.name+'</span>';const matchesText=!query||[el.name,el.en,el.symbol,String(el.number)].some(v=>normalizeText(v).includes(query));const matchesFilter=activeFilter==="all"||el.category===activeFilter;if(!matchesText||!matchesFilter)node.classList.add("dimmed");if(selected===el.number)node.classList.add("selected");node.setAttribute("aria-label",el.name+" ("+el.en+"), "+el.symbol+", "+el.number);node.addEventListener("click",()=>selectElement(el));grid.appendChild(node);});const visible=elements.filter(el=>(!query||[el.name,el.en,el.symbol,String(el.number)].some(v=>normalizeText(v).includes(query)))&&(activeFilter==="all"||el.category===activeFilter)).length;count.textContent=faNum(visible);status.textContent=visible===0?"هیچ عنصری با این جست‌وجو پیدا نشد":faNum(visible)+" عنصر از "+faNum(elements.length)+" عنصر نمایش داده می‌شود";}
+ const elementNodes=new Map();
+ function render(){
+  if(!elementNodes.size){
+   elements.forEach(el=>{
+    const node=document.createElement("button");
+    node.type="button";node.className="element "+(classNames[el.category]||"cat-unknown");
+    node.style.gridColumn=el.group;node.style.gridRow=el.period;node.dataset.number=el.number;
+    node.innerHTML='<span class="number">'+faNum(el.number)+'</span><span class="symbol">'+el.symbol+'</span><span class="name">'+el.name+'</span>';
+    node.setAttribute("aria-label",el.name+" ("+el.en+"), "+el.symbol+", "+el.number);
+    node.setAttribute("aria-pressed","false");
+    elementNodes.set(el.number,node);grid.appendChild(node);
+   });
+  }
+  let visible=0;
+  elements.forEach(el=>{
+   const node=elementNodes.get(el.number);
+   const matchesText=!query||[el.name,el.en,el.symbol,String(el.number)].some(v=>normalizeText(v).includes(query));
+   const matchesFilter=activeFilter==="all"||el.category===activeFilter;
+   const matches=matchesText&&matchesFilter;
+   node.classList.toggle("dimmed",!matches);
+   node.classList.toggle("selected",selected===el.number);
+   node.setAttribute("aria-pressed",String(selected===el.number));
+   if(matches)visible++;
+  });
+  count.textContent=faNum(visible);
+  status.textContent=visible===0?"هیچ عنصری با این جست‌وجو پیدا نشد":faNum(visible)+" عنصر از "+faNum(elements.length)+" عنصر نمایش داده می‌شود";
+ }
+ grid.addEventListener("click",event=>{
+  const node=event.target.closest(".element[data-number]");
+  if(!node||!grid.contains(node))return;
+  const element=elements[Number(node.dataset.number)-1];
+  if(element)selectElement(element);
+ });
  function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
  function extraProfile(el){
   const d=window.ELEMENT_DETAILS?.[el.number]||{};

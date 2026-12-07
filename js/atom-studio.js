@@ -1,6 +1,31 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-import {OrbitControls} from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
-(() => {
+ (async () => {
+ const loadingEarly=document.getElementById("stageLoading");
+ let THREE;
+ const moduleSources=[
+  "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "https://unpkg.com/three@0.160.0/build/three.module.js"
+ ];
+ async function loadThree(){
+  let lastError;
+  for(const url of moduleSources){
+   try{
+    return await Promise.race([
+     import(url),
+     new Promise((_,reject)=>setTimeout(()=>reject(new Error("بارگذاری کتابخانه بیش از حد طول کشید")),12000))
+    ]);
+   }catch(error){lastError=error;console.warn("Three.js source unavailable:",url,error);}
+  }
+  throw lastError||new Error("Three.js unavailable");
+ }
+ try{THREE=await loadThree();}
+ catch(error){
+  if(loadingEarly){
+   loadingEarly.innerHTML='<b>بارگذاری موتور سه‌بعدی ناموفق بود.</b><small>اتصال به منبع کتابخانهٔ سه‌بعدی برقرار نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.</small><button type="button" id="retryAtomLoad" style="margin-top:12px;padding:9px 16px;border:1px solid #37d9ef;border-radius:9px;background:#102536;color:#eaf5ff;cursor:pointer;font:inherit">تلاش دوباره</button>';
+   document.getElementById("retryAtomLoad")?.addEventListener("click",()=>location.reload());
+  }
+  console.error("Atom studio module loading failed:",error);
+  return;
+ }
  const $=id=>document.getElementById(id),elements=window.ELEMENTS||[];
  const select=$("elementSelect"),stage=$("atomScene"),loading=$("stageLoading");
  const modelCopy={
@@ -29,7 +54,21 @@ import {OrbitControls} from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples
  function build(){if(!root)return;clearGroup(root);root.clear();orbitGroup=new THREE.Group();particleGroup=new THREE.Group();cloudGroup=new THREE.Group();root.add(orbitGroup,particleGroup,cloudGroup);if(model==="dalton")makeDalton();if(model==="thomson")makeThomson();if(model==="rutherford")makeRutherford();if(model==="bohr")makeBohr();if(model==="quantum")makeQuantum();orbitGroup.visible=showShells;cloudGroup.visible=model==="quantum";if(model==="bohr"||model==="rutherford")particleGroup.visible=true;else particleGroup.visible=false;root.userData.nucleus=root.children.find(x=>x!==orbitGroup&&x!==particleGroup&&x!==cloudGroup);if(root.userData.nucleus&&root.userData.nucleus.type==="Group")root.userData.nucleus.visible=showNucleons;updateFacts();const copy=modelCopy[model];$("modelTitle").textContent=copy.title;$("modelSubtitle").textContent=copy.subtitle;$("hudModel").textContent=copy.hud;$("hudElement").textContent=elements[selected-1].symbol+" · Z="+selected;$("modelExplanation").innerHTML="<b>"+copy.title+"</b><p>"+copy.text+"</p>";document.querySelectorAll(".model-option").forEach(b=>b.classList.toggle("active",b.dataset.model===model));}
  function updateFacts(){const el=elements[selected-1];$("factZ").textContent=fa(protons);$("factP").textContent=fa(protons);$("factN").textContent=fa(neutrons);$("factE").textContent=fa(electrons);$("protonValue").textContent=fa(protons);$("neutronValue").textContent=fa(neutrons);$("electronValue").textContent=fa(electrons);$("hudElement").textContent=(el?.symbol||"")+" · Z="+protons;}
  function setElement(z){selected=Math.max(1,Math.min(118,Number(z)||1));const el=elements[selected-1];protons=selected;neutrons=Math.max(0,roundedMass(el)-selected);electrons=selected;select.value=String(selected);$("protonRange").value=protons;$("neutronRange").value=neutrons;$("electronRange").value=electrons;build();}
- function init3D(){try{scene=new THREE.Scene();scene.background=null;camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(6,4.2,8);renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setSize(stage.clientWidth,stage.clientHeight);stage.appendChild(renderer.domElement);renderer.domElement.setAttribute("aria-label","مدل سه‌بعدی اتم؛ با کشیدن بچرخانید");controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=3.4;controls.maxDistance=18;controls.autoRotate=true;controls.autoRotateSpeed=1;scene.add(new THREE.HemisphereLight(0xbdefff,0x10243a,2.1));const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(5,7,8);scene.add(key);const rim=new THREE.PointLight(0x24d9ef,24,18);rim.position.set(-5,2,-4);scene.add(rim);root=new THREE.Group();scene.add(root);setElement(6);loading.hidden=true;resize();window.addEventListener("resize",resize);animate();}catch(err){loading.innerHTML="<b>نمایش سه‌بعدی در این مرورگر در دسترس نیست.</b><small>WebGL را فعال کن یا از مرورگر به‌روز استفاده کن. جزئیات علمی و کنترل‌ها همچنان قابل مشاهده‌اند.</small>";console.error("Atom studio:",err);}}
+ function init3D(){try{scene=new THREE.Scene();scene.background=null;camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(6,4.2,8);renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setSize(stage.clientWidth,stage.clientHeight);stage.appendChild(renderer.domElement);renderer.domElement.setAttribute("aria-label","مدل سه‌بعدی اتم؛ با کشیدن بچرخانید");const spherical=new THREE.Spherical().setFromVector3(camera.position);
+  const target=new THREE.Vector3(0,0,0);
+  let pointer=null;
+  controls={target,autoRotate:true,autoRotateSpeed:1,update(){
+   if(this.autoRotate&&!pointer)spherical.theta-=.0018*this.autoRotateSpeed;
+   spherical.phi=THREE.MathUtils.clamp(spherical.phi,.18,Math.PI-.18);
+   spherical.radius=THREE.MathUtils.clamp(spherical.radius,3.4,18);
+   camera.position.setFromSpherical(spherical).add(target);camera.lookAt(target);
+  }};
+  renderer.domElement.style.cursor="grab";
+  renderer.domElement.addEventListener("pointerdown",e=>{pointer={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId);renderer.domElement.style.cursor="grabbing";});
+  renderer.domElement.addEventListener("pointermove",e=>{if(!pointer)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;pointer={x:e.clientX,y:e.clientY};spherical.theta-=dx*.006;spherical.phi-=dy*.006;controls.update();});
+  const stopPointer=()=>{pointer=null;renderer.domElement.style.cursor="grab";};
+  renderer.domElement.addEventListener("pointerup",stopPointer);renderer.domElement.addEventListener("pointercancel",stopPointer);
+  renderer.domElement.addEventListener("wheel",e=>{e.preventDefault();spherical.radius=THREE.MathUtils.clamp(spherical.radius*Math.exp(e.deltaY*.001),3.4,18);controls.update();},{passive:false});scene.add(new THREE.HemisphereLight(0xbdefff,0x10243a,2.1));const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(5,7,8);scene.add(key);const rim=new THREE.PointLight(0x24d9ef,24,18);rim.position.set(-5,2,-4);scene.add(rim);root=new THREE.Group();scene.add(root);setElement(6);loading.hidden=true;resize();window.addEventListener("resize",resize);animate();}catch(err){loading.innerHTML="<b>نمایش سه‌بعدی در این مرورگر در دسترس نیست.</b><small>WebGL را فعال کن یا از مرورگر به‌روز استفاده کن. جزئیات علمی و کنترل‌ها همچنان قابل مشاهده‌اند.</small>";console.error("Atom studio:",err);}}
  function resize(){if(!renderer)return;const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);}
  function animate(){if(document.hidden){frame=0;return;}frame=requestAnimationFrame(animate);if(controls){controls.autoRotate=auto;controls.autoRotateSpeed=speed;controls.update();}if(root&&model==="quantum"){cloudGroup.rotation.y+=.0006*speed;cloudGroup.rotation.x+=.00015*speed;}if(root&&(model==="rutherford"||model==="bohr")){particleGroup.children.forEach(e=>{const o=e.userData.orbit;if(!o)return;o.angle+=.0045*speed*(o.direction||1);if(model==="bohr"){e.position.set(Math.cos(o.angle)*o.r,Math.sin(o.angle)*o.r*Math.cos(o.tilt||0),Math.sin(o.angle)*o.r*Math.sin(o.tilt||0));}else{e.position.set(Math.cos(o.angle)*o.r,Math.sin(o.angle)*o.r*.72,Math.sin(o.angle)*o.r*.7);}});}renderer?.render(scene,camera);}
  function resetCamera(){if(!camera||!controls)return;camera.position.set(6,4.2,8);controls.target.set(0,0,0);controls.update();}

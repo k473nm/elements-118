@@ -1,6 +1,6 @@
 (() => {
   let canvas=null,ctx=null,pixelRatio=1,rotationY=.55,rotationX=.28,zoom=1;
-  let dragging=false,lastX=0,lastY=0,activeZ=1,frame=0,lastTime=0,visible=true;
+  let dragging=false,lastX=0,lastY=0,activeZ=1,frame=0,lastTime=0,visible=!document.hidden,inView=true,observer=null;
   const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches||false;
   const colors={
     dark:{line:"#42dff4",electron:"#74efff",nucleus:"#173f59",proton:"#ff987d",neutron:"#9ab1c4",text:"#8da5b9",glow:"#24d9ef"},
@@ -76,11 +76,11 @@
     ctx.fillStyle=p.electron;ctx.fillText("● الکترون",158,h-14);
   }
   function animate(now){
-    if(!visible||!canvas?.isConnected){frame=0;return;}
+    if(!visible||!inView||!canvas?.isConnected||reducedMotion){frame=0;lastTime=0;return;}
     if(!dragging&&!reducedMotion&&lastTime)rotationY+=(now-lastTime)*.00012;
     lastTime=now;draw(now);frame=requestAnimationFrame(animate);
   }
-  function start(){if(!frame&&visible)frame=requestAnimationFrame(animate);}
+  function start(){if(!frame&&visible&&inView&&!reducedMotion)frame=requestAnimationFrame(animate);}
   window.renderAtom3D=z=>{
     activeZ=z;canvas=document.getElementById("atomCanvas");if(!canvas)return;
     ctx=canvas.getContext("2d");if(!ctx)return;

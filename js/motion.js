@@ -14,9 +14,15 @@
   document.documentElement.classList.add("motion-ready");
   targets.forEach((el, index) => {
     el.classList.add("motion-reveal");
-    if (el.matches(".hero-copy, .hero-visual, .hero-stats")) {
-      el.style.setProperty("--motion-delay", (index % 3) * 100 + "ms");
+    // Hero columns enter from opposite sides; following sections alternate.
+    if (el.matches(".hero-copy, .tools-hero, .section-heading, .legend, .table-actions, .about, .tool-panel:nth-of-type(odd)")) {
+      el.classList.add("motion-from-left");
+    } else if (el.matches(".hero-visual, .hero-stats, .toolbar, .table-scroll, .detail-section, .data-note, footer")) {
+      el.classList.add("motion-from-right");
+    } else {
+      el.classList.add(index % 2 === 0 ? "motion-from-left" : "motion-from-right");
     }
+    el.style.setProperty("--motion-delay", (index % 3) * 75 + "ms");
   });
 
   const observer = new IntersectionObserver((entries, obs) => {

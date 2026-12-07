@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321"><meta name="description" content="استودیوی سه‌بعدی اتم مندلیف؛ کاوش تعاملی مدل‌های اتمی از دالتون تا مدل کوانتومی.">
+<meta property="og:title" content="استودیوی سه‌بعدی اتم | Mendeleev"><meta property="og:description" content="مدل‌های اتمی را بچرخان، بررسی کن و در کلاس درس نمایش بده.">
+<link rel="canonical" href="https://k473nm.github.io/elements-118/atom-studio.html">
+<title>استودیوی سه‌بعدی اتم | Mendeleev</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.dataset.theme="dark";try{if(localStorage.getItem("mendeleev-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css?v=20261208-1"><link rel="stylesheet" href="css/atom-studio.css?v=1">
+</head>
+<body class="studio-page">
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar">
+<a class="brand" href="index.html"><span class="brand-mark">M<span>₁₁₈</span></span><span><b>MENDELEEV</b><small>استودیوی اتم</small></span></a>
+<nav><a href="index.html">جدول تناوبی</a><a href="tools.html">ابزارهای علمی</a><a class="active" href="atom-studio.html">استودیوی اتم</a><a href="data-lab.html">میز تحلیل داده</a></nav>
+<div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر پوسته"><span class="theme-icon">☀</span><span class="theme-label">حالت روشن</span></button><div class="top-meta"><span class="live-dot"></span> محیط تعاملی</div></div>
+</header>
+<main class="studio-main">
+<section class="studio-intro"><div class="eyebrow"><span></span> MENDELEEV ATOM STUDIO</div><h1>اتم را <em>از نزدیک</em> کشف کن</h1><p>مدل‌ها را انتخاب کن، از هر زاویه بچرخان، اجزا را جداگانه ببین و تفاوت نگاه دانشمندان به ساختار اتم را بررسی کن.</p></section>
+<section class="studio-layout">
+<aside class="studio-sidebar">
+<div class="control-card"><div class="control-heading"><span>01 / ELEMENT</span><h2>انتخاب عنصر</h2></div>
+<label class="field-label" for="elementSelect">عنصر مورد بررسی</label><select id="elementSelect"></select>
+<div class="atom-facts" id="atomFacts"><div><small>عدد اتمی</small><b id="factZ">۶</b></div><div><small>پروتون</small><b id="factP">۶</b></div><div><small>نوترون تقریبی</small><b id="factN">۶</b></div><div><small>الکترون خنثی</small><b id="factE">۶</b></div></div>
+<div class="control-row"><label for="protonRange">پروتون‌ها <output id="protonValue">۶</output></label><input id="protonRange" type="range" min="1" max="36" value="6"></div>
+<div class="control-row"><label for="neutronRange">نوترون‌ها <output id="neutronValue">۶</output></label><input id="neutronRange" type="range" min="0" max="50" value="6"></div>
+<div class="control-row"><label for="electronRange">الکترون‌ها <output id="electronValue">۶</output></label><input id="electronRange" type="range" min="0" max="36" value="6"></div>
+<button class="subtle-button" id="resetElement">بازگردانی اتم خنثی</button>
+</div>
+<div class="control-card"><div class="control-heading"><span>02 / ATOMIC MODELS</span><h2>مدل اتمی</h2></div>
+<div class="model-list" id="modelList">
+<button class="model-option active" data-model="bohr"><b>مدل بور</b><small>لایه‌های انرژی و الکترون‌ها</small></button>
+<button class="model-option" data-model="dalton"><b>مدل دالتون</b><small>اتم به‌صورت کرهٔ یکپارچه</small></button>
+<button class="model-option" data-model="thomson"><b>مدل تامسون</b><small>الکترون‌ها در زمینهٔ بار مثبت</small></button>
+<button class="model-option" data-model="rutherford"><b>مدل رادرفورد</b><small>هستهٔ کوچک و فضای پیرامون</small></button>
+<button class="model-option" data-model="quantum"><b>مدل کوانتومی</b><small>ابر احتمال و اوربیتال‌ها</small></button>
+</div></div>
+<div class="control-card"><div class="control-heading"><span>03 / DISPLAY</span><h2>تنظیمات نمایش</h2></div>
+<label class="switch-row"><span>نمایش مسیرها / لایه‌ها</span><input id="showShells" type="checkbox" checked></label>
+<label class="switch-row"><span>نمایش ذرات هسته</span><input id="showNucleons" type="checkbox" checked></label>
+<label class="switch-row"><span>چرخش خودکار</span><input id="autoRotate" type="checkbox" checked></label>
+<div class="control-row"><label for="speedRange">سرعت چرخش <output id="speedValue">۱×</output></label><input id="speedRange" type="range" min="0" max="3" step=".25" value="1"></div>
+</div>
+</aside>
+<div class="studio-stage-wrap">
+<div class="stage-toolbar"><div><span class="stage-live"></span><b id="modelTitle">مدل بور</b><small id="modelSubtitle">نمایش شماتیک لایه‌های انرژی</small></div><div class="stage-actions"><button id="resetCamera" title="بازنشانی دوربین">↺ <span>نمای آغازین</span></button><button id="fullscreenBtn" title="تمام‌صفحه">⛶ <span>تمام‌صفحه</span></button></div></div>
+<div class="atom-stage" id="atomStage"><div class="stage-loading" id="stageLoading"><span class="loading-orbit"></span><b>در حال آماده‌سازی فضای سه‌بعدی...</b><small>برای نمایش تعاملی، WebGL باید در مرورگر فعال باشد.</small></div><div id="atomScene" aria-label="مدل سه‌بعدی اتم؛ با ماوس بچرخانید و بزرگ‌نمایی کنید"></div><div class="stage-hud"><span id="hudModel">BOHR MODEL</span><span id="hudElement">C · Z=6</span></div><div class="stage-help">چرخش: کشیدن ماوس یا لمس · بزرگ‌نمایی: اسکرول یا دو انگشت · جابه‌جایی: راست‌کلیک و کشیدن</div></div>
+<div class="stage-legend"><span><i class="legend-proton"></i> پروتون</span><span><i class="legend-neutron"></i> نوترون</span><span><i class="legend-electron"></i> الکترون</span><span><i class="legend-orbit"></i> مسیر / لایهٔ نمایشی</span></div>
+<div class="model-explanation" id="modelExplanation"><b>مدل بور</b><p>الکترون‌ها در این مدل آموزشی روی ترازهای انرژی مشخص نمایش داده می‌شوند. مسیرهای دایره‌ای ابزار توضیحی‌اند و مسیر واقعی الکترون در اتم نیستند.</p></div>
+<div class="stage-footer"><button class="teacher-launch" id="teacherMode">▣ شروع حالت تدریس</button><span>مدل آموزشی و شماتیک؛ اندازه‌ها و فاصله‌ها در مقیاس واقعی نیستند.</span></div>
+</div>
+</section>
+<section class="studio-notes"><div><span>LEARN THE MODELS</span><h2>از مدل ساده تا توصیف کوانتومی</h2><p>هر مدل، بخشی از دانش زمان خود را بازتاب می‌دهد. مقایسهٔ آن‌ها کمک می‌کند بفهمیم چرا مدل علمی با شواهد تازه تغییر می‌کند.</p></div><a href="index.html#table">بازگشت به جدول تناوبی ←</a></section>
+</main>
+<div class="teacher-overlay" id="teacherOverlay" aria-hidden="true"><div class="teacher-top"><span>MENDELEEV · TEACHING MODE</span><button id="exitTeacher">خروج از حالت تدریس ✕</button></div><div class="teacher-content"><div class="teacher-kicker" id="lessonKicker">درس تعاملی · ساختار اتم</div><h2 id="lessonTitle">مدل بور</h2><p id="lessonText">در مدل بور، الکترون‌ها در ترازهای انرژی معین توصیف می‌شوند. این نمایش برای آشنایی مقدماتی با لایه‌ها مفید است.</p><div class="teacher-stepbar"><button id="lessonPrev">مرحلهٔ قبل</button><span id="lessonCount">۱ از ۵</span><button id="lessonNext">مرحلهٔ بعد</button></div></div><div class="teacher-bottom"><span>نمایش آموزشی · برای حرکت در مراحل از کلیدهای جهت‌نما استفاده کن</span><button id="teacherPause">توقف چرخش</button></div></div>
+<footer><span>MENDELEEV <b>·</b> ATOM STUDIO</span><span><a href="tools.html">ابزارهای علمی</a> · <a href="data-lab.html">میز تحلیل داده</a></span></footer>
+<script src="js/elements.js?v=20261204-9"></script><script src="js/element-data.js?v=20261204-9"></script><script src="js/theme.js?v=20261204-10"></script><script type="module" src="js/atom-studio.js?v=1"></script><script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body></html>

@@ -399,3 +399,45 @@ html[data-theme="light"] .atom3d-caption{border-top-color:#d5e3eb}
   .electron-track-a { transform:translate(-50%,-50%) rotate(-28deg); }
   .electron-track-b { transform:translate(-50%,-50%) rotate(55deg); }
 }
+
+
+/* MENDELEEV VISUAL UPGRADE · unified neon glass system */
+:root{--glow:0 0 24px color-mix(in srgb,var(--cyan) 22%,transparent);--glass:color-mix(in srgb,var(--panel) 88%,transparent);--focus-ring:0 0 0 3px color-mix(in srgb,var(--cyan) 18%,transparent)}
+body{background:radial-gradient(ellipse at 12% 8%,#087dff18 0,transparent 34%),radial-gradient(ellipse at 88% 38%,#00d9d012 0,transparent 30%),var(--bg)}
+.topbar{background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid color-mix(in srgb,var(--cyan) 17%,var(--line));box-shadow:0 8px 32px #00000012}
+.brand-mark{box-shadow:inset 0 0 20px #37d9ef16,0 0 22px #37d9ef16}
+.topbar nav a{position:relative;transition:color .2s ease}
+.topbar nav a::after{content:"";position:absolute;right:0;left:0;bottom:1px;height:2px;border-radius:4px;background:var(--cyan);transform:scaleX(0);transition:transform .22s ease;box-shadow:0 0 12px var(--cyan)}
+.topbar nav a.active::after,.topbar nav a:hover::after{transform:scaleX(1)}
+.theme-toggle{box-shadow:inset 0 1px #ffffff0b,0 4px 14px #00000012}
+.theme-toggle:focus-visible,.hero-link:focus-visible,.filter:focus-visible,.action-button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;box-shadow:var(--focus-ring)}
+.hero{isolation:isolate}.hero-copy h1 em{text-shadow:0 0 18px color-mix(in srgb,var(--cyan) 35%,transparent),0 0 42px color-mix(in srgb,var(--cyan) 20%,transparent)}
+.hero-link{box-shadow:inset 0 0 18px #37d9ef08,0 0 18px #37d9ef0b}.hero-link:hover{box-shadow:0 0 24px #37d9ef24}
+.hero-visual .orbit{box-shadow:0 0 20px #37d9ef12,inset 0 0 20px #37d9ef08}.nucleus{box-shadow:0 0 35px #20c9e944,inset 0 0 28px #37d9ef30}
+.float-card{backdrop-filter:blur(14px);border-color:color-mix(in srgb,var(--cyan) 25%,var(--line))}
+.searchbox{box-shadow:inset 0 1px #ffffff08,0 8px 22px #0000000c}.searchbox:focus-within{box-shadow:var(--focus-ring),0 8px 24px #00000012}
+.filter{box-shadow:inset 0 1px #ffffff08}.filter.active{box-shadow:inset 0 0 18px #37d9ef12,0 0 15px #37d9ef0c}
+.element{box-shadow:inset 0 1px #ffffff0a,0 3px 9px #00000020}
+.element:hover{transform:translateY(-4px) scale(1.035);box-shadow:0 0 0 1px var(--cat-color),0 0 20px color-mix(in srgb,var(--cat-color) 30%,transparent),0 10px 24px #00000025}
+.element.selected{box-shadow:0 0 0 2px var(--cat-color),0 0 24px color-mix(in srgb,var(--cat-color) 34%,transparent),inset 0 0 18px color-mix(in srgb,var(--cat-color) 13%,transparent)}
+.detail-card{position:relative;overflow:hidden}.detail-card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--cyan),var(--blue),transparent);box-shadow:0 0 18px var(--cyan)}
+.fact,.science-property,.shell-pill{transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.fact:hover,.science-property:hover,.shell-pill:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:var(--glow)}
+.about-symbol{box-shadow:inset 0 0 22px #37d9ef12,0 0 26px #37d9ef12}
+footer{border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);padding-top:18px}
+html[data-theme="light"] body{background:radial-gradient(ellipse at 8% 6%,#6ac9dc20 0,transparent 32%),radial-gradient(ellipse at 94% 40%,#8caef019 0,transparent 30%),var(--bg)}
+html[data-theme="light"] .topbar{background:#f7fbfdef;border-bottom-color:#cfe1e9;box-shadow:0 8px 28px #20475b12}
+html[data-theme="light"] .brand-mark{background:linear-gradient(145deg,#fff,#eaf7fa);box-shadow:inset 0 0 16px #27a9bd18,0 4px 14px #287b9414}
+html[data-theme="light"] .hero-visual .orbit{box-shadow:0 0 18px #159db51c}
+html[data-theme="light"] .nucleus{box-shadow:0 0 38px #159db52b,inset 0 0 24px #159db51a}
+html[data-theme="light"] .float-card{backdrop-filter:blur(12px);background:#ffffffed;border-color:#b9dbe5;box-shadow:0 10px 26px #315c7018}
+html[data-theme="light"] .element{box-shadow:inset 0 1px #ffffffd9,0 2px 7px #31576b12}
+html[data-theme="light"] .element:hover{box-shadow:0 0 0 1px var(--cat-color),0 0 18px color-mix(in srgb,var(--cat-color) 23%,transparent),0 8px 18px #31576b20}
+html[data-theme="light"] .element.selected{box-shadow:0 0 0 2px var(--cat-color),0 0 22px color-mix(in srgb,var(--cat-color) 28%,transparent)}
+html[data-theme="light"] .detail-card::before{opacity:.9}
+html[data-theme="light"] .detail-empty,html[data-theme="light"] .detail-card,html[data-theme="light"] .element-story,html[data-theme="light"] .atom-model,html[data-theme="light"] .science-profile,html[data-theme="light"] .atom3d-section{box-shadow:0 12px 28px #31576b10,inset 0 1px #ffffff}
+html[data-theme="light"] .fact:hover,html[data-theme="light"] .science-property:hover,html[data-theme="light"] .shell-pill:hover{box-shadow:0 7px 18px #168ca51c}
+html[data-theme="light"] footer{border-top-color:#d7e5ec}
+@media(max-width:850px){.topbar{padding-inline:18px}.topbar nav{gap:12px}.topbar nav a{font-size:11px}}
+@media(max-width:600px){.hero{overflow:hidden}.hero-visual{max-width:100%;overflow:visible}.float-card{backdrop-filter:blur(8px)}.element:hover{transform:translateY(-2px)}.detail-card::before{width:100%;height:3px;inset:0 0 auto}}
+@media(prefers-reduced-motion:reduce){.topbar nav a::after,.fact,.science-property,.shell-pill{transition:none}}

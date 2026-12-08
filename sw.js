@@ -1,5 +1,5 @@
-const CACHE_NAME="mendeleev-static-v27";
-const ASSETS=["./","./index.html","./tools.html","./atom-studio.html","./data-lab.html","./lab.html","./css/style.css?v=20261208-6","./css/tools.css?v=7","./css/atom-studio.css?v=4","./css/data-lab.css?v=2","./css/lab.css?v=1","./js/elements.js?v=20261204-9","./js/element-data.js?v=20261204-9","./js/app.js?v=20261207-13","./js/theme.js?v=20261204-10","./js/tools.js?v=20261205-3","./js/atom3d.js?v=20261207-2","./js/atom-studio.js?v=5","./js/data-lab.js?v=1","./js/lab.js?v=1","./js/motion.js?v=2","./manifest.json","./favicon.svg"];
+const CACHE_NAME="mendeleev-static-v28";
+const ASSETS=["./","./index.html","./tools.html","./atom-studio.html","./data-lab.html","./lab.html","./css/style.css?v=20261208-6","./css/tools.css?v=7","./css/atom-studio.css?v=4","./css/data-lab.css?v=2","./css/lab.css?v=1","./js/elements.js?v=20261204-9","./js/element-data.js?v=20261204-9","./js/app.js?v=20261207-13","./js/theme.js?v=20261204-10","./js/tools.js?v=20261205-3","./js/atom3d.js?v=20261207-2","./js/atom-studio.js?v=5","./js/data-lab.js?v=1","./js/lab.js?v=2","./js/motion.js?v=2","./manifest.json","./favicon.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",event=>{

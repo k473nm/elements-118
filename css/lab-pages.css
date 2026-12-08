@@ -25,3 +25,7 @@ html[data-theme=light] .lp-presets button{background:#f7fbfd;color:#24475b;borde
 html[data-theme=light] .lp-molecule-canvas{background:radial-gradient(ellipse at center,#e4f8fb,#d6eaf1 82%)}
 @media(max-width:700px){.lp-presets{grid-template-columns:repeat(4,minmax(0,1fr))}.lp-advanced-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-quick-add{align-items:stretch}.lp-quick-add .lp-action{width:100%}}
 @media(max-width:380px){.lp-presets{grid-template-columns:repeat(3,minmax(0,1fr))}.lp-advanced-grid{grid-template-columns:1fr}}
+
+/* Molecule studio action row */
+.lp-molecule-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 2px}.lp-molecule-actions .lp-action{min-height:38px}.lp-molecule-actions .lp-action:disabled{opacity:.42;cursor:not-allowed;transform:none}
+@media(max-width:520px){.lp-molecule-actions{display:grid;grid-template-columns:1fr}.lp-molecule-actions .lp-action{width:100%}}

@@ -441,3 +441,61 @@ html[data-theme="light"] footer{border-top-color:#d7e5ec}
 @media(max-width:850px){.topbar{padding-inline:18px}.topbar nav{gap:12px}.topbar nav a{font-size:11px}}
 @media(max-width:600px){.hero{overflow:hidden}.hero-visual{max-width:100%;overflow:visible}.float-card{backdrop-filter:blur(8px)}.element:hover{transform:translateY(-2px)}.detail-card::before{width:100%;height:3px;inset:0 0 auto}}
 @media(prefers-reduced-motion:reduce){.topbar nav a::after,.fact,.science-property,.shell-pill{transition:none}}
+
+
+/* LIGHT THEME · richer, more distinct periodic-table family colors */
+html[data-theme="light"] .cat-alkali{
+  --cat-color:#a94f12;--cat-bg:#ffe2c2;--cat-border:#e9a96f;
+}
+html[data-theme="light"] .cat-alkaline{
+  --cat-color:#876000;--cat-bg:#ffedab;--cat-border:#dfc05b;
+}
+html[data-theme="light"] .cat-transition{
+  --cat-color:#a63843;--cat-bg:#ffdadd;--cat-border:#e69aa4;
+}
+html[data-theme="light"] .cat-post{
+  --cat-color:#7040a0;--cat-bg:#edddff;--cat-border:#b99add;
+}
+html[data-theme="light"] .cat-metalloid{
+  --cat-color:#126b50;--cat-bg:#ccefe0;--cat-border:#80c5a8;
+}
+html[data-theme="light"] .cat-nonmetal{
+  --cat-color:#086b83;--cat-bg:#cceef4;--cat-border:#79c1d0;
+}
+html[data-theme="light"] .cat-noble{
+  --cat-color:#3457a0;--cat-bg:#dce6ff;--cat-border:#9db2e8;
+}
+html[data-theme="light"] .cat-lanthanoid{
+  --cat-color:#91416f;--cat-bg:#f5d9eb;--cat-border:#d79abe;
+}
+html[data-theme="light"] .cat-actinoid{
+  --cat-color:#a33359;--cat-bg:#f8d7e2;--cat-border:#dc91aa;
+}
+html[data-theme="light"] .cat-unknown{
+  --cat-color:#4c6274;--cat-bg:#e1e9ee;--cat-border:#b1c2cd;
+}
+html[data-theme="light"] .element{
+  background:linear-gradient(145deg,var(--cat-bg),color-mix(in srgb,var(--cat-bg) 82%,white));
+  border-color:var(--cat-border);
+  box-shadow:inset 0 1px #ffffffd9,0 2px 7px #31576b14;
+}
+html[data-theme="light"] .element .symbol{
+  color:var(--cat-color);
+}
+html[data-theme="light"] .element .number{
+  color:color-mix(in srgb,var(--cat-color) 78%,#243746);
+}
+html[data-theme="light"] .element .name{
+  color:#263f50;
+}
+html[data-theme="light"] .element .mass{
+  color:#526a7a;
+}
+html[data-theme="light"] .element:hover{
+  border-color:var(--cat-color);
+  box-shadow:0 0 0 1px var(--cat-color),0 8px 18px color-mix(in srgb,var(--cat-color) 18%,transparent);
+}
+html[data-theme="light"] .element.selected{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--cat-bg) 82%,var(--cat-color) 18%),var(--cat-bg));
+  border-color:var(--cat-color);
+}

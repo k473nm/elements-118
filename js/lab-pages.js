@@ -1,7 +1,7 @@
 (()=>{"use strict";const $ = window.MendeleevCore.byId;
 const fa = n => window.MendeleevCore.formatNumber(n, { maximumFractionDigits: 2 });
 const page = document.body.dataset.labPage;
-const elements = (window.ELEMENTS || []).map(([number, symbol, name]) => [symbol, name]);
+const elements = (window.ELEMENTS || []).map(({ symbol, name }) => [symbol, name]);
 
 if (page==="history"){
 const D={

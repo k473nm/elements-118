@@ -1,6 +1,6 @@
 (() => {
  const elements=window.ELEMENTS||[],details=window.ELEMENT_DETAILS||{};
- const $=id=>document.getElementById(id);
+ const $ = window.MendeleevCore.byId;
  const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
  const norm=s=>String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\u200c\u200f\u202a-\u202e]/g,"").trim().toLowerCase();
  const byNumber=new Map(elements.map(e=>[e.number,e]));

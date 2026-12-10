@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const $=id=>document.getElementById(id);
+const $ = window.MendeleevCore.byId;
 const stage=$("atomScene"), loading=$("stageLoading");
 const canvas=document.createElement("canvas");
 canvas.setAttribute("aria-label","مدل تعاملی اتم؛ با کشیدن بچرخانید و با اسکرول بزرگ‌نمایی کنید");

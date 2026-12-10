@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#071321" name="theme-color"/>
+  <title>
+   تاریخ اتم و کشف‌های کوانتومی | Mendeleev
+  </title>
+  <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="manifest.json" rel="manifest"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script>
+   document.documentElement.dataset.theme = "dark"; try {
+  if (localStorage.getItem("mendeleev-theme") === "light") document.documentElement.dataset.theme = "light";
+} catch (e) { }
+  </script>
+  <link href="css/style.css?v=20261208-7" rel="stylesheet"/>
+  <link href="css/lab-pages.css?v=5" rel="stylesheet"/>
+  <link href="css/history-v2.css?v=2" rel="stylesheet"/>
+ </head>
+ <body data-lab-page="history-v2">
+  <div class="ambient ambient-one">
+  </div>
+  <div class="ambient ambient-two">
+  </div>
+  <header class="topbar">
+   <a class="brand" href="index.html">
+    <span class="brand-mark">
+     M
+     <span>
+      ₁₁₈
+     </span>
+    </span>
+    <span>
+     <b>
+      MENDELEEV
+     </b>
+     <small>
+      تاریخ علم و اتم
+     </small>
+    </span>
+   </a>
+   <nav>
+    <a href="index.html">
+     جدول تناوبی
+    </a>
+    <a href="tools.html">
+     ابزارهای علمی
+    </a>
+    <a href="atom-studio.html">
+     استودیوی اتم
+    </a>
+    <a class="active" href="lab.html">
+     آزمایشگاه
+    </a>
+    <a href="data-lab.html">
+     تحلیل داده
+    </a>
+   </nav>
+   <div class="top-actions">
+    <button class="theme-toggle" id="themeToggle" type="button">
+     <span class="theme-icon">
+      ☀
+     </span>
+     <span class="theme-label">
+      حالت روشن
+     </span>
+    </button>
+   </div>
+  </header>
+  <main class="lp-main hv2-main">
+   <div class="lp-back">
+    <a href="lab.html">
+     ← بازگشت به مرکز آزمایشگاه
+    </a>
+   </div>
+   <section class="lp-hero hv2-hero">
+    <div class="eyebrow">
+     <span>
+     </span>
+     MENDELEEV · SCIENCE THROUGH EVIDENCE
+    </div>
+    <h1>
+     از ساختار اتم تا جهان کوانتومی
+    </h1>
+    <p>
+     روایت مفصل آزمایش‌ها و ایده‌هایی که نگاه ما به ماده را تغییر دادند؛ همراه با شبیه‌سازی، تحلیل شواهد، خط زمانی و راهنمای تدریس.
+    </p>
+    <div class="hv2-stats">
+     <span>
+      <b>
+       ۹
+      </b>
+      پرونده علمی
+     </span>
+     <span>
+      <b>
+       ۳
+      </b>
+      حوزه دانشی
+     </span>
+     <span>
+      <b>
+       ۱
+      </b>
+      مسیر تاریخی پیوسته
+     </span>
+    </div>
+   </section>
+   <section class="hv2-intro">
+    <div>
+     <span class="lp-kicker">
+      HOW SCIENCE WORKS
+     </span>
+     <h2>
+      از مشاهده تا مدل علمی
+     </h2>
+     <p>
+      در علم، یک مدل صرفاً تصویر زیبای یک پدیده نیست. مدل باید بتواند مشاهدات را توضیح دهد، پیش‌بینی بسازد و در برابر آزمون‌های تازه قرار بگیرد. در این مجموعه، هر پرونده را با چهار پرسش دنبال می‌کنیم: دانشمندان چه می‌دانستند؟ چه چیزی را آزمودند؟ چه دیدند؟ و شواهد تا چه اندازه از نتیجه پشتیبانی می‌کرد؟
+     </p>
+    </div>
+    <div class="hv2-method">
+     <b>
+      مسیر مطالعه
+     </b>
+     <span>
+      زمینه تاریخی
+     </span>
+     <i>
+      ↓
+     </i>
+     <span>
+      پرسش و روش
+     </span>
+     <i>
+      ↓
+     </i>
+     <span>
+      مشاهده و تحلیل
+     </span>
+     <i>
+      ↓
+     </i>
+     <span>
+      نتیجه و محدودیت
+     </span>
+    </div>
+   </section>
+   <div class="hv2-filter">
+    <label for="historySearch">
+     جست‌وجو در پرونده‌ها
+    </label>
+    <input id="historySearch" placeholder="مثلاً رادرفورد، الکترون، کوانتوم..." type="search"/>
+    <div class="hv2-category" id="historyCategories">
+     <button class="active" data-filter="all">
+      همه
+     </button>
+     <button data-filter="atom">
+      ساختار اتم
+     </button>
+     <button data-filter="quantum">
+      کوانتوم
+     </button>
+     <button data-filter="radiation">
+      پرتو و تابش
+     </button>
+    </div>
+   </div>
+   <section class="hv2-layout">
+    <aside class="hv2-toc">
+     <h3>
+      پرونده‌های علمی
+     </h3>
+     <div class="hv2-tabs" id="historyTabs">
+     </div>
+     <div class="hv2-toc-note">
+      <b>
+       راهنمای کلاس
+      </b>
+      <p>
+       برای تدریس، بخش «راهنمای معلم» و پرسش‌های پایانی هر پرونده را باز کن.
+      </p>
+     </div>
+    </aside>
+    <article aria-live="polite" class="hv2-content" id="historyContent">
+    </article>
+   </section>
+   <section class="hv2-timeline hv2-long-timeline">
+    <span class="lp-kicker">
+     FROM ANCIENT IDEAS TO QUANTUM THEORY
+    </span>
+    <h2>
+     خط زمانی کامل‌تر اندیشه اتمی
+    </h2>
+    <p class="hv2-intro-copy">
+     این خط زمانی، مسیر پیوسته‌ای از فلسفه طبیعی تا نظریه علمی امروز را نشان می‌دهد. همه رویدادها از یک جنس نیستند: برخی ایده فلسفی‌اند، برخی قانون شیمیایی، برخی آزمایش و برخی مدل نظری.
+    </p>
+    <div class="hv2-long-track">
+     <div>
+      <small>
+       حدود ۴۰۰ پیش از میلاد
+      </small>
+      <b>
+       دموکریتوس و اتموس
+      </b>
+      <p>
+       پیشنهاد فلسفیِ ذرات تقسیم‌ناپذیر و فضای خالی؛ ایده‌ای بدون آزمون تجربی به معنای امروزی.
+      </p>
+     </div>
+     <div>
+      <small>
+       سده چهارم پیش از میلاد
+      </small>
+      <b>
+       ارسطو و ماده پیوسته
+      </b>
+      <p>
+       دیدگاهی اثرگذار که اتم‌گرایی را نپذیرفت و ماده را پیوسته و متشکل از چهار عنصر کلاسیک می‌دانست.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۶۶۱
+      </small>
+      <b>
+       رابرت بویل
+      </b>
+      <p>
+       تعریف نوین‌تر عنصر و تأکید بر بررسی تجربی مواد در شیمی.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۷۸۹
+      </small>
+      <b>
+       آنتوان لاوازیه
+      </b>
+      <p>
+       صورت‌بندی قانون پایستگی جرم و سامان‌دهی مفهوم عنصرهای شیمیایی.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۸۰۳–۱۸۰۸
+      </small>
+      <b>
+       جان دالتون
+      </b>
+      <p>
+       نظریه اتمی برای توضیح نسبت‌های جرمی و ترکیب مواد.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۸۱۱
+      </small>
+      <b>
+       آووگادرو
+      </b>
+      <p>
+       پیشنهاد تمایز میان اتم و مولکول و رابطه حجم گازها با تعداد ذرات.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۸۶۹
+      </small>
+      <b>
+       مندلیف
+      </b>
+      <p>
+       تنظیم جدول تناوبی و پیش‌بینی ویژگی برخی عنصرهای کشف‌نشده؛ گامی مهم در شناخت نظم عناصر.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۸۹۶
+      </small>
+      <b>
+       بکرل
+      </b>
+      <p>
+       کشف پرتوزایی طبیعی؛ اتم‌ها می‌توانند دگرگونی‌های درونی داشته باشند.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۸۹۷
+      </small>
+      <b>
+       تامسون
+      </b>
+      <p>
+       شواهد تجربی برای وجود الکترون از بررسی پرتوهای کاتدی.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۹۰۰
+      </small>
+      <b>
+       ماکس پلانک
+      </b>
+      <p>
+       معرفی ایده کوانتیده بودن تبادل انرژی برای توضیح تابش جسم سیاه.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۹۰۵
+      </small>
+      <b>
+       آلبرت اینشتین
+      </b>
+      <p>
+       توضیح اثر فوتوالکتریک با فرض کوانتوم‌های نور؛ تقویت نگاه کوانتومی به تابش.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۹۰۹–۱۹۱۱
+      </small>
+      <b>
+       گایگر، مارسدن و رادرفورد
+      </b>
+      <p>
+       پراکندگی ذرات آلفا و شکل‌گیری شواهد برای هسته‌ای کوچک و متراکم.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۹۱۳
+      </small>
+      <b>
+       نیلز بور
+      </b>
+      <p>
+       مدل کوانتیده اتم هیدروژن و ترازهای انرژی گسسته.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۹۲۴
+      </small>
+      <b>
+       لویی دوبروی
+      </b>
+      <p>
+       پیشنهاد رفتار موجی برای ذرات ماده.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۹۲۵–۱۹۲۶
+      </small>
+      <b>
+       هایزنبرگ و شرودینگر
+      </b>
+      <p>
+       صورت‌بندی‌های بنیادی مکانیک کوانتومی؛ گذار از مدارهای کلاسیک به توصیف احتمالاتی.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۹۲۷
+      </small>
+      <b>
+       اصل عدم قطعیت
+      </b>
+      <p>
+       بیان محدودیت بنیادی در تعیین هم‌زمان برخی کمیت‌های مکمل مانند مکان و تکانه.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۹۳۲
+      </small>
+      <b>
+       جیمز چادویک
+      </b>
+      <p>
+       کشف نوترون و تکمیل تصویر هسته‌ای اتم با دو نوع ذره اصلی.
+      </p>
+     </div>
+     <div>
+      <small>
+       ۱۹۶۴
+      </small>
+      <b>
+       مدل کوارکی
+      </b>
+      <p>
+       گِل‌مان و تسوایگ ایده کوارک‌ها را برای توضیح ساختار هادرون‌ها مطرح کردند؛ پروتون و نوترون نیز ساختار درونی دارند.
+      </p>
+     </div>
+     <div>
+      <small>
+       امروز
+      </small>
+      <b>
+       مدل کوانتومی اتم
+      </b>
+      <p>
+       الکترون‌ها با حالت‌ها و اوربیتال‌های احتمالاتی توصیف می‌شوند، نه مسیرهای سیاره‌مانند مشخص.
+      </p>
+     </div>
+    </div>
+   </section>
+   <section class="hv2-timeline">
+    <span class="lp-kicker">
+     SELECTED EXPERIMENTS
+    </span>
+    <h2>
+     خط زمانی دگرگونی مدل اتم
+    </h2>
+    <div class="hv2-timeline-track" id="historyTimeline">
+    </div>
+   </section>
+   <section class="hv2-disclaimer">
+    <b>
+     درباره دقت شبیه‌سازی‌ها
+    </b>
+    <p>
+     تصویرها و کنترل‌ها مدل‌های آموزشی ساده‌شده‌اند، نه بازسازی کامل دستگاه‌های تاریخی یا داده‌های خام آزمایشگاهی. در هر پرونده مشخص شده کدام بخش مشاهده تاریخی، کدام بخش تفسیر علمی و کدام بخش ساده‌سازی آموزشی است. برای استفاده پژوهشی، باید به مقاله‌ها و داده‌های مرجع مراجعه کرد.
+    </p>
+   </section>
+  </main>
+  <footer>
+   <span>
+    MENDELEEV · SCIENCE LAB
+   </span>
+   <span>
+    <a href="lab.html">
+     مرکز آزمایشگاه
+    </a>
+    ·
+    <a href="index.html">
+     جدول تناوبی
+    </a>
+   </span>
+  </footer>
+  <script src="js/core.js?v=1">
+  </script>
+  <script src="js/theme.js?v=20261204-10">
+  </script>
+  <script src="js/history-lab-v2.js?v=2">
+  </script>
+  <script>
+   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { }));
+  </script>
+ </body>
+</html>

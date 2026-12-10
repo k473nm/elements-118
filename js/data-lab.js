@@ -1,5 +1,6 @@
 (() => {
- const $=id=>document.getElementById(id),tbody=$("dataRows");
+ const $ = window.MendeleevCore.byId;
+ const tbody = $("dataRows");
  let rows=[[1,2.1],[2,3.4],[3,4.2],[4,5.8],[5,6.1]];
  const fa=n=>new Intl.NumberFormat("fa-IR",{maximumFractionDigits:3}).format(n);
  const clean=n=>Number.isFinite(n)?Number(n.toFixed(5)):null;

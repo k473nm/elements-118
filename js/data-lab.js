@@ -2,7 +2,7 @@
  const $ = window.MendeleevCore.byId;
  const tbody = $("dataRows");
  let rows=[[1,2.1],[2,3.4],[3,4.2],[4,5.8],[5,6.1]];
- const fa=n=>new Intl.NumberFormat("fa-IR",{maximumFractionDigits:3}).format(n);
+ const fa = n => window.MendeleevCore.formatNumber(n, { maximumFractionDigits: 3 });
  const clean=n=>Number.isFinite(n)?Number(n.toFixed(5)):null;
  function renderRows(){tbody.innerHTML="";rows.forEach((r,i)=>{const tr=document.createElement("tr");tr.innerHTML='<td>'+fa(i+1)+'</td><td><input type="number" step="any" aria-label="مقدار X ردیف '+(i+1)+'" value="'+r[0]+'"></td><td><input type="number" step="any" aria-label="مقدار Y ردیف '+(i+1)+'" value="'+r[1]+'"></td><td><button class="remove-row" aria-label="حذف ردیف '+(i+1)+'">×</button></td>';const inputs=tr.querySelectorAll("input");inputs[0].addEventListener("change",e=>{rows[i][0]=e.target.value===""?null:Number(e.target.value);update();});inputs[1].addEventListener("change",e=>{rows[i][1]=e.target.value===""?null:Number(e.target.value);update();});tr.querySelector("button").addEventListener("click",()=>{rows.splice(i,1);renderRows();update();});tbody.appendChild(tr);});$("rowCount").textContent=fa(rows.length)+" ردیف داده";}
  function valid(){return rows.filter(r=>Number.isFinite(Number(r[0]))&&Number.isFinite(Number(r[1]))&&r[0]!==null&&r[1]!==null).map(r=>[Number(r[0]),Number(r[1])]);}

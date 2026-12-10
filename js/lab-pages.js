@@ -1,5 +1,5 @@
 (()=>{"use strict";const $ = window.MendeleevCore.byId;
-const fa = n => new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 2 }).format(n);
+const fa = n => window.MendeleevCore.formatNumber(n, { maximumFractionDigits: 2 });
 const page = document.body.dataset.labPage;
 const elements = (window.ELEMENTS || []).map(([number, symbol, name]) => [symbol, name]);
 

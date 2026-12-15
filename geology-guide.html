@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.dataset.theme="dark";try{if(localStorage.getItem("mendeleev-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261208-7"><link rel="stylesheet" href="css/lab-pages.css?v=5"><link rel="stylesheet" href="css/geology-guide.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=20261208-7"><link rel="stylesheet" href="css/lab-pages.css?v=5"><link rel="stylesheet" href="css/geology-guide.css?v=2">
 </head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -60,7 +60,27 @@
 <div class="gg-mineral-explorer"><div class="gg-mineral-select"><label for="mineralPicker">کانی را انتخاب کن</label><select id="mineralPicker"><option value="quartz">کوارتز</option><option value="calcite">کلسیت</option><option value="feldspar">فلدسپات</option><option value="mica">میکا</option><option value="gypsum">ژیپس</option><option value="halite">هالیت</option><option value="hematite">هماتیت</option><option value="magnetite">مگنتیت</option><option value="talc">تالک</option><option value="diamond">الماس</option></select></div><div id="mineralDetail" class="gg-mineral-detail" aria-live="polite"></div></div>
 <div class="gg-note"><b>دربارهٔ مقیاس موس:</b> این مقیاس ترتیبی است، نه خطی؛ یعنی الماس با سختی ۱۰ فقط «دو برابر» کانی سختی ۵ نیست. همچنین سختی به معنی چقرمگی یا مقاومت در برابر شکستن نیست.</div>
 </section>
-<section class="gg-section" id="rocks">
+
+<section class="gg-section" id="mineral-identification">
+<div class="gg-section-head"><div><span>MINERAL IDENTIFICATION · FIELD GUIDE</span><h2>شناسایی کانی‌ها؛ از سختی تا نوع شکست</h2><p>برای شناسایی یک کانی، چند ویژگی را کنار هم بررسی می‌کنیم؛ رنگ به‌تنهایی کافی نیست. سختی، رنگ خاکه، جلا، رخ و نوع شکست سرنخ‌های دقیق‌تری می‌دهند.</p></div><b class="gg-number">۰۶</b></div>
+<div class="gg-mohs-card">
+<div class="gg-mohs-intro"><div><span class="gg-kicker">MOHS HARDNESS SCALE</span><h3>مقیاس سختی موس</h3><p>این مقیاس از ۱ تا ۱۰ مرتب شده است. هر کانی می‌تواند کانی‌های نرم‌تر از خود را خراش دهد؛ اما فاصلهٔ عددها برابر نیست.</p></div><label for="mohsPicker">انتخاب درجهٔ سختی<select id="mohsPicker"><option value="1">۱ · تالک</option><option value="2">۲ · ژیپس</option><option value="3">۳ · کلسیت</option><option value="4">۴ · فلوئوریت</option><option value="5">۵ · آپاتیت</option><option value="6">۶ · ارتوکلاز</option><option value="7" selected>۷ · کوارتز</option><option value="8">۸ · توپاز</option><option value="9">۹ · کوراندوم</option><option value="10">۱۰ · الماس</option></select></label></div>
+<div class="gg-mohs-scale" id="mohsScale" aria-label="مقیاس سختی موس"></div>
+<div class="gg-mohs-result" id="mohsResult" aria-live="polite">کوارتز با سختی ۷، کانی‌های نرم‌تر از خود را خراش می‌دهد و به‌وسیلهٔ کانی‌های سخت‌تر از خود خراشیده می‌شود.</div>
+<p class="gg-mohs-note">یادآوری: سختی یعنی مقاومت در برابر خراش، نه مقاومت در برابر ضربه یا شکستن. الماس بسیار سخت است، اما می‌تواند در راستاهای معینی رخ داشته باشد و بشکند.</p>
+</div>
+<div class="gg-streak-card">
+<div><span class="gg-kicker">STREAK & COLOUR</span><h3>رنگ ظاهری و رنگ خاکه</h3><p>رنگ ظاهری ممکن است با ناخالصی‌ها تغییر کند؛ رنگ خاکه، رنگ پودر کانی است و در برخی موارد ویژگی تشخیصی پایدارتری به شمار می‌آید.</p></div>
+<div class="gg-streak-table"><div class="gg-streak-row head"><b>کانی</b><b>رنگ ظاهری رایج</b><b>رنگ خاکهٔ معمول</b></div><div class="gg-streak-row"><b>هماتیت</b><span>خاکستری فلزی تا سرخ‌قهوه‌ای</span><span>سرخ‌قهوه‌ای</span></div><div class="gg-streak-row"><b>مگنتیت</b><span>سیاه</span><span>سیاه</span></div><div class="gg-streak-row"><b>پیریت</b><span>زرد برنجی فلزی</span><span>سیاه مایل به سبز</span></div><div class="gg-streak-row"><b>کلسیت</b><span>بی‌رنگ یا رنگ‌های گوناگون</span><span>سفید</span></div><div class="gg-streak-row"><b>کوارتز</b><span>بی‌رنگ یا رنگ‌های گوناگون</span><span>سفید</span></div><div class="gg-streak-row"><b>ژیپس</b><span>بی‌رنگ، سفید یا رنگ‌دار</span><span>سفید</span></div></div>
+<small>رنگ‌ها توصیف نمونه‌های رایج‌اند و ممکن است با ناخالصی و شرایط نمونه تغییر کنند. آزمایش رنگ خاکه فقط با نمونهٔ مناسب و صفحهٔ مخصوص انجام می‌شود.</small>
+</div>
+<div class="gg-cleavage-grid">
+<article class="gg-cleavage-card"><span class="gg-kicker">CLEAVAGE</span><h3>رخ؛ شکست در سطوح منظم</h3><div class="gg-cleavage-art cleavage-art"><i></i><i></i><i></i></div><p>کانی در راستاهای مشخصی از ساختار بلوری خود جدا می‌شود و سطح‌های نسبتاً صاف و تکرارشونده می‌سازد؛ مانند ورقه‌شدن میکا یا رخ مکعبی هالیت.</p></article>
+<article class="gg-cleavage-card"><span class="gg-kicker">FRACTURE</span><h3>شکست؛ سطح نامنظم یا ویژه</h3><div class="gg-cleavage-art fracture-art"><i></i><i></i><i></i></div><p>اگر شکستگی در امتداد سطح‌های رخ مشخص نباشد، سطحی نامنظم یا الگوی ویژه‌ای ایجاد می‌شود؛ کوارتز معمولاً شکست صدفی دارد.</p></article>
+</div>
+<div class="gg-callout"><b>نکتهٔ تشخیصی</b><p>رخ و شکست دو ویژگی متفاوت‌اند: رخ به جهت‌های ضعیف‌تر پیوند در ساختار بلوری وابسته است؛ شکست، شکل سطح ایجادشده هنگام شکستن کانی را توصیف می‌کند. یک کانی ممکن است رخ داشته باشد و در بخش‌های دیگر آن شکست نیز دیده شود.</p></div>
+</section>
+\n<section class="gg-section" id="rocks">
 <div class="gg-section-head"><div><span>CHAPTER 12 · ROCKS</span><h2>سنگ‌ها؛ تاریخچه‌ای از فرایندهای زمین</h2><p>سنگ مجموعه‌ای طبیعی از یک یا چند کانی یا مادهٔ شبه‌کانی است. زمین‌شناسان سنگ‌ها را بر پایهٔ چگونگی تشکیل، بافت و ترکیبشان در سه گروه اصلی طبقه‌بندی می‌کنند.</p></div><b class="gg-number">۰۶</b></div>
 <div class="gg-rock-tabs"><button class="active" data-rock="igneous">آذرین</button><button data-rock="sedimentary">رسوبی</button><button data-rock="metamorphic">دگرگونی</button></div>
 <div class="gg-rock-detail" id="rockDetail" aria-live="polite"></div>
@@ -86,7 +106,7 @@
 </main>
 <footer><span>MENDELEEV · GEOLOGY KNOWLEDGE BASE</span><span><a href="lab.html">مرکز آزمایشگاه</a> · <a href="earth-lab.html">علوم زمین</a></span></footer>
 <script src="js/core.js?v=1"></script>
-  <script src="js/theme.js?v=20261204-10"></script><script src="js/geology-guide.js?v=2"></script>
+  <script src="js/theme.js?v=20261204-10"></script><script src="js/geology-guide.js?v=3"></script>
 <script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
   <script src="js/pwa-update.js?v=1" defer></script>
 </body></html>

@@ -22,4 +22,9 @@
   try{localStorage.setItem("mendeleev-theme",next)}catch(e){}
   sync();
  });
+ /* Load site-wide tools (teacher mode, global search, favorites, print, offline status) on every page. */
+ try{
+  if(!document.querySelector('link[href*="advanced-labs.css"]')){const l=document.createElement("link");l.rel="stylesheet";l.href="css/advanced-labs.css?v=1";document.head.appendChild(l);}
+  if(!document.getElementById("siteEnhanceScript")){const s=document.createElement("script");s.id="siteEnhanceScript";s.src="js/site-enhance.js?v=1";s.defer=true;document.body.appendChild(s);}
+ }catch(e){}
 })();

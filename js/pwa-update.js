@@ -59,7 +59,7 @@
   `;
 
   document.body.append(checkButton, banner);
-  if (isInstalled) checkButton.style.display = "inline-flex";
+  checkButton.style.display = "inline-flex";
 
   let registration = null;
   let hadController = Boolean(navigator.serviceWorker && navigator.serviceWorker.controller);
